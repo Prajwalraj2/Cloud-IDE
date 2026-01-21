@@ -1,0 +1,44 @@
+# =============================================================================
+# DevOpsee API - Development Dockerfile
+# =============================================================================
+#
+# This Dockerfile is for local development with hot reload.
+# It includes all development tools and mounts your code as a volume.
+#
+# Usage:
+#   docker build -f Dockerfile.dev -t devopsee-api:dev .
+#   docker run -v $(pwd):/app -p 8080:8080 devopsee-api:dev
+#
+# =============================================================================
+
+FROM golang:1.25-alpine
+
+# Install development dependencies
+RUN apk add --no-cache \
+    git \
+    curl \
+    make \
+    bash
+
+# Install Air for hot reload
+RUN go install github.com/cosmtrek/air@latest
+
+# Set working directory
+WORKDIR /app
+
+# Copy go.mod and go.sum for dependency caching
+COPY go.mod go.sum ./
+
+# Download dependencies
+RUN go mod download
+
+# The source code will be mounted as a volume
+# This allows hot reload without rebuilding the image
+
+# Expose port
+EXPOSE 8080
+
+# Run with Air for hot reload
+CMD ["air", "-c", ".air.toml"]
+
+

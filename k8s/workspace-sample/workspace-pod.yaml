@@ -1,0 +1,122 @@
+# =============================================================================
+# Kubernetes Pod - A Single Workspace Instance
+# =============================================================================
+#
+# WHAT IS A POD?
+# - Smallest deployable unit in Kubernetes
+# - Contains one or more containers
+# - Like "docker run" but managed by Kubernetes
+#
+# This creates ONE workspace for testing. In production, we'd use a 
+# Deployment or the Workspace Manager would create these dynamically.
+#
+# APPLY: kubectl apply -f workspace-pod.yaml
+# =============================================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  # Name of this specific pod
+  name: workspace-demo
+  # Which namespace to create it in
+  namespace: devopsee-workspaces
+  # Labels help us find/select this pod later
+  labels:
+    app: workspace
+    workspace-id: demo
+    template: nodejs
+spec:
+  # ---------------------------------------------------------------------------
+  # CONTAINERS - What runs inside this pod
+  # ---------------------------------------------------------------------------
+  containers:
+    - name: code-server
+      # Our custom workspace image
+      image: docker.io/devopsee/workspace-node:latest
+      # Never pull from registry - use local image (already loaded via minikube image load)
+      imagePullPolicy: Never
+      
+      # -----------------------------------------------------------------------
+      # PORTS - Which ports the container listens on
+      # -----------------------------------------------------------------------
+      ports:
+        - name: http
+          containerPort: 8080    # code-server UI
+          protocol: TCP
+        - name: app
+          containerPort: 3000    # User's dev server
+          protocol: TCP
+      
+      # -----------------------------------------------------------------------
+      # ENVIRONMENT VARIABLES - Configuration for the container
+      # -----------------------------------------------------------------------
+      env:
+        # Workspace ID (used by our scripts)
+        - name: WORKSPACE_ID
+          value: "demo"
+        # Git repository to clone (optional)
+        # - name: GIT_URL
+        #   value: "https://github.com/user/repo.git"
+      
+      # -----------------------------------------------------------------------
+      # RESOURCE LIMITS - How much CPU/Memory this pod can use
+      # -----------------------------------------------------------------------
+      # Important for multi-tenant systems - prevents one user hogging resources
+      resources:
+        # Requests: Minimum guaranteed resources
+        requests:
+          memory: "512Mi"
+          cpu: "250m"       # 250 millicores = 0.25 CPU
+        # Limits: Maximum allowed resources
+        limits:
+          memory: "2Gi"
+          cpu: "1000m"      # 1000 millicores = 1 CPU
+      
+      # -----------------------------------------------------------------------
+      # VOLUME MOUNTS - Where to attach storage
+      # -----------------------------------------------------------------------
+      volumeMounts:
+        - name: workspace-data
+          mountPath: /home/coder/workspace
+      
+      # -----------------------------------------------------------------------
+      # HEALTH CHECKS - How Kubernetes knows the container is healthy
+      # -----------------------------------------------------------------------
+      # Liveness Probe: Is the container alive? If fails, container restarts
+      livenessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        initialDelaySeconds: 30
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 3
+      
+      # Readiness Probe: Is the container ready to receive traffic?
+      readinessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        timeoutSeconds: 3
+        failureThreshold: 3
+
+  # ---------------------------------------------------------------------------
+  # VOLUMES - Storage that can be attached to containers
+  # ---------------------------------------------------------------------------
+  volumes:
+    # emptyDir: Temporary storage that exists for the life of the pod
+    # In production, we'd use PersistentVolumeClaim for permanent storage
+    - name: workspace-data
+      emptyDir: {}
+  
+  # ---------------------------------------------------------------------------
+  # POD SETTINGS
+  # ---------------------------------------------------------------------------
+  # Don't restart automatically (for demo purposes)
+  restartPolicy: Always
+  
+  # Graceful shutdown timeout
+  terminationGracePeriodSeconds: 30
+

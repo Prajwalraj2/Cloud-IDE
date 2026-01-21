@@ -1,0 +1,62 @@
+# =============================================================================
+# DevOpsee API - Git Ignore
+# =============================================================================
+
+# Binaries
+/bin/
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of go coverage tool
+*.out
+coverage.html
+
+# Dependency directories
+vendor/
+
+# IDE and editor directories
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment files (contain secrets!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Log files
+*.log
+logs/
+
+# Build artifacts
+build/
+dist/
+
+# Air hot reload
+/tmp/
+
+# Swagger docs (generated)
+
+# Test cache
+.testcache/
+
+

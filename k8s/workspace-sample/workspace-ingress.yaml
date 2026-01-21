@@ -1,0 +1,69 @@
+# =============================================================================
+# Kubernetes Ingress - External URL Access to the Workspace
+# =============================================================================
+#
+# WHAT IS INGRESS?
+# - Routes external HTTP/HTTPS traffic to Services inside the cluster
+# - Like a "smart reverse proxy" (similar to Nginx)
+# - Maps URLs/paths to different services
+#
+# HOW IT WORKS:
+#   User browser → Ingress Controller → Service → Pod
+#
+# EXAMPLE:
+#   http://workspace-demo.127.0.0.1.nip.io → workspace-demo-svc → workspace-demo pod
+#
+# NOTE: "nip.io" is a free service that maps any IP to a domain
+#   - 127.0.0.1.nip.io resolves to 127.0.0.1
+#   - workspace.127.0.0.1.nip.io also resolves to 127.0.0.1
+#   - This lets us use "real" domain names for local development!
+#
+# APPLY: kubectl apply -f workspace-ingress.yaml
+# IMPORTANT: Run "minikube tunnel" in a separate terminal first!
+# =============================================================================
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: workspace-demo-ingress
+  namespace: devopsee-workspaces
+  labels:
+    app: workspace
+    workspace-id: demo
+  # ---------------------------------------------------------------------------
+  # ANNOTATIONS - Extra configuration for the Ingress Controller
+  # ---------------------------------------------------------------------------
+  annotations:
+    # Use nginx ingress controller
+    kubernetes.io/ingress.class: nginx
+    # Increase body size limit (for file uploads)
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    # Enable WebSocket support (important for code-server!)
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    nginx.ingress.kubernetes.io/proxy-set-headers: "Upgrade $http_upgrade"
+    # Timeout settings
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  # ---------------------------------------------------------------------------
+  # INGRESS CLASS - Which ingress controller handles this
+  # ---------------------------------------------------------------------------
+  ingressClassName: nginx
+  
+  # ---------------------------------------------------------------------------
+  # RULES - How to route traffic
+  # ---------------------------------------------------------------------------
+  rules:
+    # Route traffic for this hostname to our service
+    - host: workspace-demo.127.0.0.1.nip.io
+      http:
+        paths:
+          # Match all paths (/)
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: workspace-demo-svc
+                port:
+                  number: 80
+

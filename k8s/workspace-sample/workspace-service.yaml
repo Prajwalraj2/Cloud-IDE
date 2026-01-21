@@ -1,0 +1,59 @@
+# =============================================================================
+# Kubernetes Service - Network Access to the Workspace
+# =============================================================================
+#
+# WHAT IS A SERVICE?
+# - Provides stable network endpoint for pods
+# - Pods can restart and get new IPs, but Service stays the same
+# - Like a "DNS name" + "load balancer" for your pods
+#
+# ANALOGY:
+# - Pod IP = Person's phone number (can change if they get a new phone)
+# - Service = Company reception number (always the same, forwards to the right person)
+#
+# APPLY: kubectl apply -f workspace-service.yaml
+# =============================================================================
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: workspace-demo-svc
+  namespace: devopsee-workspaces
+  labels:
+    app: workspace
+    workspace-id: demo
+spec:
+  # ---------------------------------------------------------------------------
+  # SERVICE TYPE
+  # ---------------------------------------------------------------------------
+  # ClusterIP (default): Only accessible inside the cluster
+  # NodePort: Accessible on a specific port on each node
+  # LoadBalancer: Gets external IP (works in cloud providers)
+  #
+  # We use ClusterIP + Ingress for external access (better control)
+  type: ClusterIP
+  
+  # ---------------------------------------------------------------------------
+  # SELECTOR - Which pods this service routes traffic to
+  # ---------------------------------------------------------------------------
+  # Matches pods with these labels
+  selector:
+    app: workspace
+    workspace-id: demo
+  
+  # ---------------------------------------------------------------------------
+  # PORTS - What ports this service exposes
+  # ---------------------------------------------------------------------------
+  ports:
+    # code-server web UI
+    - name: http
+      port: 80            # Port the service listens on
+      targetPort: 8080    # Port on the container to forward to
+      protocol: TCP
+    
+    # User's application (e.g., dev server)
+    - name: app
+      port: 3000
+      targetPort: 3000
+      protocol: TCP
+

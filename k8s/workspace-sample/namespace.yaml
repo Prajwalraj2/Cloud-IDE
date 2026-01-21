@@ -1,0 +1,25 @@
+# =============================================================================
+# Kubernetes Namespace for Workspaces
+# =============================================================================
+#
+# WHAT IS A NAMESPACE?
+# - A way to organize resources in Kubernetes (like folders in a filesystem)
+# - Provides isolation between different users/teams
+# - We put all workspace pods in this namespace
+#
+# WHY USE NAMESPACES?
+# - Separate workspaces from system components
+# - Apply resource quotas per namespace
+# - Easy cleanup: delete namespace = delete everything in it
+#
+# APPLY: kubectl apply -f namespace.yaml
+# =============================================================================
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devopsee-workspaces
+  labels:
+    app.kubernetes.io/name: devopsee
+    app.kubernetes.io/component: workspaces
+
