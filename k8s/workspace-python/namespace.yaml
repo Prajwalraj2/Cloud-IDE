@@ -1,0 +1,11 @@
+# =============================================================================
+# Namespace (reuse the same namespace for all workspaces)
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devopsee-workspaces
+  labels:
+    app.kubernetes.io/name: devopsee
+    app.kubernetes.io/component: workspaces
+

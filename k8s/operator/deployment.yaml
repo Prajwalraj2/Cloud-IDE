@@ -1,0 +1,99 @@
+# =============================================================================
+# Deployment - Run the Workspace Operator
+# =============================================================================
+#
+# This Deployment runs the workspace operator in Kubernetes.
+# The operator watches for Workspace CRs and manages their lifecycle.
+#
+# WHY A DEPLOYMENT?
+# - Ensures the operator is always running
+# - Handles restarts if the operator crashes
+# - Can scale to multiple replicas for HA (with leader election)
+#
+# =============================================================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workspace-operator
+  namespace: devopsee-system
+  labels:
+    app.kubernetes.io/name: workspace-operator
+    app.kubernetes.io/component: operator
+spec:
+  # Only run one replica (or enable leader election for multiple)
+  replicas: 1
+  
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: workspace-operator
+  
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: workspace-operator
+        app.kubernetes.io/component: operator
+    spec:
+      # Use our service account with RBAC permissions
+      serviceAccountName: workspace-operator
+      
+      # Security context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      
+      containers:
+        - name: operator
+          image: devopsee/workspace-operator:latest
+          imagePullPolicy: Never  # Use local image
+          
+          # Command line arguments
+          args:
+            - --metrics-bind-address=:8080
+            - --health-probe-bind-address=:8081
+            - --leader-elect=false
+          
+          # Ports
+          ports:
+            - name: metrics
+              containerPort: 8080
+              protocol: TCP
+            - name: health
+              containerPort: 8081
+              protocol: TCP
+          
+          # Resource limits
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          
+          # Health checks
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          
+          # Security
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+      
+      # Tolerate all taints (run on any node)
+      tolerations:
+        - operator: Exists
+
+
+

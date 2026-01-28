@@ -1,0 +1,29 @@
+# =============================================================================
+# Sample Workspace - React.js
+# =============================================================================
+#
+# Create a React.js development workspace with:
+# - Vite, Create React App, Next.js tools pre-installed
+# - React VS Code extensions
+#
+# APPLY: kubectl apply -f workspace-react.yaml
+# ACCESS: http://ws-my-react-project.127.0.0.1.nip.io
+# DELETE: kubectl delete -f workspace-react.yaml
+#
+# =============================================================================
+
+apiVersion: devopsee.io/v1alpha1
+kind: Workspace
+metadata:
+  name: my-react-project
+  namespace: devopsee-workspaces
+spec:
+  template: react
+  userId: "user-789"
+  resources:
+    cpu: "500m"
+    memory: "1Gi"
+  env:
+    - name: NODE_ENV
+      value: development
+

@@ -1,0 +1,26 @@
+# =============================================================================
+# Kustomization - Deploy All Operator Components
+# =============================================================================
+#
+# Deploy with: kubectl apply -k k8s/operator/
+# Delete with: kubectl delete -k k8s/operator/
+#
+# =============================================================================
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Resources to deploy (order matters!)
+resources:
+  - namespace.yaml      # Create namespaces first
+  - crd.yaml           # Install CRD second
+  - rbac.yaml          # Create RBAC third
+  - deployment.yaml    # Deploy operator last
+
+# Common labels for all resources
+commonLabels:
+  app.kubernetes.io/part-of: devopsee
+  app.kubernetes.io/managed-by: kustomize
+
+
+

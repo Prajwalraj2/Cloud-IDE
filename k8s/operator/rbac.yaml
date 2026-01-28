@@ -1,0 +1,119 @@
+# =============================================================================
+# RBAC - Role-Based Access Control for the Operator
+# =============================================================================
+#
+# WHAT IS RBAC?
+# RBAC defines what actions a user or service account can perform in Kubernetes.
+# Our operator needs permissions to create/read/update/delete resources.
+#
+# COMPONENTS:
+# 1. ServiceAccount - Identity for the operator
+# 2. ClusterRole - Defines what actions are allowed
+# 3. ClusterRoleBinding - Connects the ServiceAccount to the ClusterRole
+#
+# EXPRESS.JS EQUIVALENT:
+#   // This is like middleware that checks permissions
+#   app.use('/api/pods', checkPermission('pods', ['get', 'create', 'delete']));
+#
+# =============================================================================
+
+---
+# =============================================================================
+# SERVICE ACCOUNT
+# =============================================================================
+# The identity that the operator pod will use
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workspace-operator
+  namespace: devopsee-system
+  labels:
+    app.kubernetes.io/name: workspace-operator
+    app.kubernetes.io/component: operator
+
+---
+# =============================================================================
+# CLUSTER ROLE - Permissions for the Operator
+# =============================================================================
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: workspace-operator-role
+  labels:
+    app.kubernetes.io/name: workspace-operator
+rules:
+  # ---------------------------------------------------------------------------
+  # WORKSPACE RESOURCES - Full access to our custom resource
+  # ---------------------------------------------------------------------------
+  - apiGroups: ["devopsee.io"]
+    resources: ["workspaces"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  
+  - apiGroups: ["devopsee.io"]
+    resources: ["workspaces/status"]
+    verbs: ["get", "update", "patch"]
+  
+  - apiGroups: ["devopsee.io"]
+    resources: ["workspaces/finalizers"]
+    verbs: ["update"]
+  
+  # ---------------------------------------------------------------------------
+  # PODS - Operator creates/manages pods for workspaces
+  # ---------------------------------------------------------------------------
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  
+  - apiGroups: [""]
+    resources: ["pods/status"]
+    verbs: ["get"]
+  
+  # ---------------------------------------------------------------------------
+  # SERVICES - Operator creates services for workspaces
+  # ---------------------------------------------------------------------------
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  
+  # ---------------------------------------------------------------------------
+  # INGRESSES - Operator creates ingresses for workspaces
+  # ---------------------------------------------------------------------------
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  
+  # ---------------------------------------------------------------------------
+  # EVENTS - For logging events about workspaces
+  # ---------------------------------------------------------------------------
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  
+  # ---------------------------------------------------------------------------
+  # NAMESPACES - Read access to check namespaces exist
+  # ---------------------------------------------------------------------------
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get", "list", "watch"]
+
+---
+# =============================================================================
+# CLUSTER ROLE BINDING - Connect ServiceAccount to ClusterRole
+# =============================================================================
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: workspace-operator-rolebinding
+  labels:
+    app.kubernetes.io/name: workspace-operator
+subjects:
+  - kind: ServiceAccount
+    name: workspace-operator
+    namespace: devopsee-system
+roleRef:
+  kind: ClusterRole
+  name: workspace-operator-role
+  apiGroup: rbac.authorization.k8s.io
+
+
+

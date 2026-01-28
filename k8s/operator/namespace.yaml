@@ -1,0 +1,32 @@
+# =============================================================================
+# Namespaces for DevOpsee
+# =============================================================================
+#
+# We create two namespaces:
+# 1. devopsee-system - For the operator and other system components
+# 2. devopsee-workspaces - For user workspaces
+#
+# =============================================================================
+
+---
+# Namespace for system components (operator, etc.)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devopsee-system
+  labels:
+    app.kubernetes.io/name: devopsee
+    app.kubernetes.io/component: system
+
+---
+# Namespace for user workspaces
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devopsee-workspaces
+  labels:
+    app.kubernetes.io/name: devopsee
+    app.kubernetes.io/component: workspaces
+
+
+

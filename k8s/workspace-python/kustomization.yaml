@@ -1,0 +1,16 @@
+# =============================================================================
+# Kustomize - Deploy Python Workspace
+# =============================================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - workspace-pod.yaml
+  - workspace-service.yaml
+  - workspace-ingress.yaml
+
+commonLabels:
+  managed-by: devopsee
+  environment: development
+

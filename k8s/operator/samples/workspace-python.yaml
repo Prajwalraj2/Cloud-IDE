@@ -1,0 +1,28 @@
+# =============================================================================
+# Sample Workspace - Python
+# =============================================================================
+#
+# Another example showing a Python workspace.
+#
+# APPLY: kubectl apply -f workspace-python.yaml
+# ACCESS: http://ws-my-python-project.127.0.0.1.nip.io
+#
+# =============================================================================
+
+apiVersion: devopsee.io/v1alpha1
+kind: Workspace
+metadata:
+  name: my-python-project
+  namespace: devopsee-workspaces
+spec:
+  template: python
+  userId: "user-456"
+  resources:
+    cpu: "500m"
+    memory: "1Gi"
+  env:
+    - name: FLASK_ENV
+      value: development
+
+
+

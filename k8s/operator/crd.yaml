@@ -1,0 +1,239 @@
+# =============================================================================
+# Custom Resource Definition (CRD) - Workspace
+# =============================================================================
+#
+# WHAT IS A CRD?
+# A CRD extends Kubernetes with a new resource type. After applying this,
+# Kubernetes will understand what a "Workspace" is, just like it knows what
+# a "Pod" or "Service" is.
+#
+# ANALOGY:
+# - Think of this as adding a new "table" to the Kubernetes "database"
+# - The schema defines what columns (fields) the table has
+#
+# EXPRESS.JS EQUIVALENT:
+# This is like defining a Mongoose schema:
+#   const WorkspaceSchema = new mongoose.Schema({
+#     template: { type: String, required: true },
+#     userId: { type: String, required: true },
+#     resources: { cpu: String, memory: String }
+#   });
+#
+# APPLY: kubectl apply -f crd.yaml
+# VERIFY: kubectl get crd workspaces.devopsee.io
+# =============================================================================
+
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  # Name format: <plural>.<group>
+  name: workspaces.devopsee.io
+  labels:
+    app.kubernetes.io/name: devopsee
+    app.kubernetes.io/component: workspace-operator
+spec:
+  # ---------------------------------------------------------------------------
+  # GROUP - API group for this resource
+  # ---------------------------------------------------------------------------
+  # Resources are accessed via: /apis/<group>/<version>/<resource>
+  # Example: /apis/devopsee.io/v1alpha1/workspaces
+  group: devopsee.io
+  
+  # ---------------------------------------------------------------------------
+  # NAMES - How to refer to this resource
+  # ---------------------------------------------------------------------------
+  names:
+    kind: Workspace              # Used in YAML: kind: Workspace
+    plural: workspaces           # kubectl get workspaces
+    singular: workspace          # kubectl get workspace my-ws
+    shortNames:
+      - ws                       # kubectl get ws (shortcut!)
+    listKind: WorkspaceList      # For listing multiple
+  
+  # ---------------------------------------------------------------------------
+  # SCOPE - Where this resource can exist
+  # ---------------------------------------------------------------------------
+  # Namespaced = exists within a namespace (like Pods)
+  # Cluster = exists cluster-wide (like Nodes)
+  scope: Namespaced
+  
+  # ---------------------------------------------------------------------------
+  # VERSIONS - API versions for this resource
+  # ---------------------------------------------------------------------------
+  versions:
+    - name: v1alpha1
+      served: true      # This version is enabled
+      storage: true     # This version is stored in etcd
+      
+      # -----------------------------------------------------------------------
+      # SUBRESOURCES - Additional API endpoints
+      # -----------------------------------------------------------------------
+      subresources:
+        # /status endpoint - allows updating status separately from spec
+        status: {}
+      
+      # -----------------------------------------------------------------------
+      # ADDITIONAL PRINTER COLUMNS - What kubectl shows
+      # -----------------------------------------------------------------------
+      # These appear when you run: kubectl get workspaces
+      additionalPrinterColumns:
+        - name: Template
+          type: string
+          jsonPath: .spec.template
+          description: Workspace template (nodejs, python, go)
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+          description: Current phase of the workspace
+        - name: URL
+          type: string
+          jsonPath: .status.url
+          description: Access URL for the workspace
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      
+      # -----------------------------------------------------------------------
+      # SCHEMA - Define the structure of the resource
+      # -----------------------------------------------------------------------
+      schema:
+        openAPIV3Schema:
+          type: object
+          description: Workspace is a cloud development environment
+          properties:
+            # -----------------------------------------------------------------
+            # SPEC - What the user wants (desired state)
+            # -----------------------------------------------------------------
+            spec:
+              type: object
+              description: WorkspaceSpec defines the desired state of Workspace
+              required:
+                - template
+              properties:
+                # Template type (nodejs, python, go, rust, react)
+                template:
+                  type: string
+                  description: The workspace template to use
+                  enum:
+                    - nodejs
+                    - python
+                    - go
+                    - rust
+                    - react
+                  example: nodejs
+                
+                # User who owns this workspace
+                userId:
+                  type: string
+                  description: ID of the user who owns this workspace
+                
+                # Git repository to clone (optional)
+                gitUrl:
+                  type: string
+                  description: Git repository URL to clone into workspace
+                
+                # Git branch (optional)
+                gitBranch:
+                  type: string
+                  description: Git branch to checkout
+                  default: main
+                
+                # Resource limits
+                resources:
+                  type: object
+                  description: Resource requirements for the workspace
+                  properties:
+                    cpu:
+                      type: string
+                      description: CPU limit (e.g., "500m", "1")
+                      default: "500m"
+                    memory:
+                      type: string
+                      description: Memory limit (e.g., "512Mi", "1Gi")
+                      default: "1Gi"
+                
+                # Environment variables
+                env:
+                  type: array
+                  description: Environment variables to set in the workspace
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      value:
+                        type: string
+            
+            # -----------------------------------------------------------------
+            # STATUS - Current state (managed by operator, not user)
+            # -----------------------------------------------------------------
+            status:
+              type: object
+              description: WorkspaceStatus defines the observed state of Workspace
+              properties:
+                # Current phase
+                phase:
+                  type: string
+                  description: Current phase of the workspace
+                  enum:
+                    - Pending      # Workspace is being created
+                    - Starting     # Pod is starting
+                    - Running      # Workspace is ready
+                    - Stopping     # Workspace is being stopped
+                    - Stopped      # Workspace is stopped (pod deleted)
+                    - Failed       # Something went wrong
+                    - Terminating  # Workspace is being deleted
+                
+                # Access URL
+                url:
+                  type: string
+                  description: URL to access the workspace
+                
+                # Pod IP address
+                podIP:
+                  type: string
+                  description: Internal IP of the workspace pod
+                
+                # Pod name
+                podName:
+                  type: string
+                  description: Name of the workspace pod
+                
+                # When the workspace started
+                startedAt:
+                  type: string
+                  format: date-time
+                  description: When the workspace started running
+                
+                # Last time status was updated
+                lastUpdated:
+                  type: string
+                  format: date-time
+                  description: Last time the status was updated
+                
+                # Error message if failed
+                message:
+                  type: string
+                  description: Human-readable message about the current state
+                
+                # Conditions (standard Kubernetes pattern)
+                conditions:
+                  type: array
+                  description: Conditions representing the current state
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
+                      reason:
+                        type: string
+                      message:
+                        type: string
+
+
+

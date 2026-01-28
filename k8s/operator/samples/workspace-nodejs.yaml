@@ -1,0 +1,41 @@
+# =============================================================================
+# Sample Workspace - Node.js
+# =============================================================================
+#
+# This is an example of creating a Workspace using our CRD.
+# When you apply this, the operator will automatically create:
+# - Pod (running code-server with Node.js)
+# - Service (networking)
+# - Ingress (external access)
+#
+# APPLY: kubectl apply -f workspace-nodejs.yaml
+# CHECK: kubectl get ws -n devopsee-workspaces
+# ACCESS: http://ws-my-nodejs-project.127.0.0.1.nip.io
+# DELETE: kubectl delete -f workspace-nodejs.yaml
+#
+# =============================================================================
+
+apiVersion: devopsee.io/v1alpha1
+kind: Workspace
+metadata:
+  name: my-nodejs-project
+  namespace: devopsee-workspaces
+spec:
+  # Template: which Docker image to use
+  template: nodejs
+  
+  # User ID (optional)
+  userId: "user-123"
+  
+  # Resource limits (optional, has defaults)
+  resources:
+    cpu: "500m"
+    memory: "1Gi"
+  
+  # Environment variables (optional)
+  env:
+    - name: NODE_ENV
+      value: development
+
+
+

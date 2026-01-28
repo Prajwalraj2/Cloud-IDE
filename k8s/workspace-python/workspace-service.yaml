@@ -1,0 +1,30 @@
+# =============================================================================
+# Python Workspace Service
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: workspace-python-svc
+  namespace: devopsee-workspaces
+  labels:
+    app: workspace
+    workspace-id: python-demo
+spec:
+  type: ClusterIP
+  selector:
+    app: workspace
+    workspace-id: python-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+    - name: app
+      port: 3000
+      targetPort: 3000
+      protocol: TCP
+    - name: flask
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
+

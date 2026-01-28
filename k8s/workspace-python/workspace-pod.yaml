@@ -1,0 +1,57 @@
+# =============================================================================
+# Python Workspace Pod
+# =============================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: workspace-python
+  namespace: devopsee-workspaces
+  labels:
+    app: workspace
+    workspace-id: python-demo
+    template: python
+spec:
+  containers:
+    - name: code-server
+      image: docker.io/devopsee/workspace-python:latest
+      imagePullPolicy: Never
+      ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: app
+          containerPort: 3000
+          protocol: TCP
+        - name: flask
+          containerPort: 5000
+          protocol: TCP
+      env:
+        - name: WORKSPACE_ID
+          value: "python-demo"
+      resources:
+        requests:
+          memory: "512Mi"
+          cpu: "250m"
+        limits:
+          memory: "2Gi"
+          cpu: "1000m"
+      volumeMounts:
+        - name: workspace-data
+          mountPath: /home/coder/workspace
+      livenessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        initialDelaySeconds: 30
+        periodSeconds: 10
+      readinessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+        initialDelaySeconds: 10
+        periodSeconds: 5
+  volumes:
+    - name: workspace-data
+      emptyDir: {}
+  restartPolicy: Always
+
