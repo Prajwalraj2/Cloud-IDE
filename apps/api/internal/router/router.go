@@ -37,6 +37,7 @@ import (
 
 	"github.com/devopsee/api/internal/config"
 	"github.com/devopsee/api/internal/handlers"
+	"github.com/devopsee/api/internal/kubernetes"
 	"github.com/devopsee/api/internal/repository/postgres"
 	"github.com/devopsee/api/internal/repository/redis"
 	"github.com/devopsee/api/internal/services"
@@ -51,10 +52,11 @@ import (
 // =============================================================================
 
 type Router struct {
-	app *fiber.App
-	cfg *config.Config
-	db  *postgres.DB
-	rdb *redis.Client
+	app        *fiber.App
+	cfg        *config.Config
+	db         *postgres.DB
+	rdb        *redis.Client
+	k8sManager *kubernetes.WorkspaceManager
 
 	// Handlers
 	healthHandler    *handlers.HealthHandler
@@ -66,10 +68,10 @@ type Router struct {
 // CONSTRUCTOR
 // =============================================================================
 // New creates a new Router with all handlers initialized.
-// This receives database/redis connections to pass to handlers.
+// This receives database/redis/kubernetes connections to pass to handlers.
 // =============================================================================
 
-func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client) *Router {
+func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client, k8sManager *kubernetes.WorkspaceManager) *Router {
 	// -------------------------------------------------------------------------
 	// Initialize Repositories
 	// -------------------------------------------------------------------------
@@ -82,7 +84,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client)
 	// -------------------------------------------------------------------------
 	// Services contain business logic and use repositories
 	authService := services.NewAuthService(cfg, userRepo, rdb)
-	workspaceService := services.NewWorkspaceService(cfg, workspaceRepo, userRepo)
+	workspaceService := services.NewWorkspaceService(cfg, workspaceRepo, userRepo, k8sManager)
 
 	// -------------------------------------------------------------------------
 	// Initialize Handlers
@@ -93,6 +95,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client)
 		cfg:              cfg,
 		db:               db,
 		rdb:              rdb,
+		k8sManager:       k8sManager,
 		healthHandler:    handlers.NewHealthHandler(db, rdb),
 		authHandler:      handlers.NewAuthHandler(authService, cfg),
 		workspaceHandler: handlers.NewWorkspaceHandler(workspaceService, cfg),
@@ -125,7 +128,7 @@ func (r *Router) RegisterRoutes() {
 	v1.Get("/", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
 			"success": true,
-			"message": "Welcome to DevOpsee API",
+			"message": "Welcome to DevOpsee API | This is just a static message",
 			"version": "1.0.0",
 		})
 	})

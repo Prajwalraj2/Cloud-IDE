@@ -88,6 +88,27 @@ type HealthResponse struct {
 }
 
 // =============================================================================
+// REGISTER ROUTES
+// =============================================================================
+// This function registers all health check routes.
+// Called from main.go during application setup.
+//
+// EXPRESS.JS EQUIVALENT:
+//   const healthRouter = express.Router();
+//   healthRouter.get('/health', healthController.health);
+//   healthRouter.get('/ready', healthController.ready);
+//   app.use(healthRouter);
+// =============================================================================
+
+// RegisterRoutes registers health check routes
+func (h *HealthHandler) RegisterRoutes(app *fiber.App) {
+	// Health check endpoints are NOT under /api/v1
+	// They should be at the root level for easy access
+	app.Get("/health", h.Health)
+	app.Get("/ready", h.Ready)
+}
+
+// =============================================================================
 // LIVENESS PROBE - /health
 // =============================================================================
 // Liveness checks answer: "Is the application process running?"
@@ -168,25 +189,4 @@ func (h *HealthHandler) Ready(c *fiber.Ctx) error {
 	// Return 503 Service Unavailable if not ready
 	response.Status = "not ready"
 	return c.Status(fiber.StatusServiceUnavailable).JSON(response)
-}
-
-// =============================================================================
-// REGISTER ROUTES
-// =============================================================================
-// This function registers all health check routes.
-// Called from main.go during application setup.
-//
-// EXPRESS.JS EQUIVALENT:
-//   const healthRouter = express.Router();
-//   healthRouter.get('/health', healthController.health);
-//   healthRouter.get('/ready', healthController.ready);
-//   app.use(healthRouter);
-// =============================================================================
-
-// RegisterRoutes registers health check routes
-func (h *HealthHandler) RegisterRoutes(app *fiber.App) {
-	// Health check endpoints are NOT under /api/v1
-	// They should be at the root level for easy access
-	app.Get("/health", h.Health)
-	app.Get("/ready", h.Ready)
 }

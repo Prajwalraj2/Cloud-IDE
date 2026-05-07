@@ -38,7 +38,7 @@ import (
 type CreateWorkspaceRequest struct {
 	Name         string `json:"name" validate:"required,min=2,max=50"`
 	Description  string `json:"description" validate:"omitempty,max=500"`
-	Template     string `json:"template" validate:"required,oneof=nodejs python go rust java"`
+	Template     string `json:"template" validate:"required,oneof=nodejs python go rust java react"`
 	SourceType   string `json:"source_type" validate:"required,oneof=template github"`
 	SourceURL    string `json:"source_url" validate:"omitempty,url"`
 	SourceBranch string `json:"source_branch" validate:"omitempty,max=100"`
@@ -380,5 +380,3 @@ func (h *WorkspaceHandler) Stop(c *fiber.Ctx) error {
 
 	return response.Success(c, "Workspace stopped successfully", workspace.ToResponse())
 }
-
-

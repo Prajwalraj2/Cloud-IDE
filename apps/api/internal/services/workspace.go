@@ -22,12 +22,14 @@ package services
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 
 	"github.com/devopsee/api/internal/config"
+	"github.com/devopsee/api/internal/kubernetes"
 	"github.com/devopsee/api/internal/models"
 	"github.com/devopsee/api/internal/repository/postgres"
 	apperrors "github.com/devopsee/api/pkg/errors"
@@ -133,8 +135,7 @@ type workspaceService struct {
 	cfg           *config.Config
 	workspaceRepo postgres.WorkspaceRepository
 	userRepo      postgres.UserRepository
-	// TODO: Add Kubernetes client for actual workspace provisioning
-	// k8sClient kubernetes.Interface
+	k8sManager    *kubernetes.WorkspaceManager // Kubernetes workspace manager
 }
 
 // NewWorkspaceService creates a new workspace service
@@ -142,11 +143,13 @@ func NewWorkspaceService(
 	cfg *config.Config,
 	workspaceRepo postgres.WorkspaceRepository,
 	userRepo postgres.UserRepository,
+	k8sManager *kubernetes.WorkspaceManager,
 ) WorkspaceService {
 	return &workspaceService{
 		cfg:           cfg,
 		workspaceRepo: workspaceRepo,
 		userRepo:      userRepo,
+		k8sManager:    k8sManager,
 	}
 }
 
@@ -173,6 +176,11 @@ func (s *workspaceService) Create(ctx context.Context, userID uuid.UUID, req *Cr
 		}
 	}
 
+	// Validate template
+	if req.Template != "" && !kubernetes.IsValidTemplate(req.Template) {
+		return nil, apperrors.BadRequest(fmt.Sprintf("Invalid template. Valid options: %v", kubernetes.ValidTemplates()))
+	}
+
 	// Create workspace with plan-appropriate limits
 	workspace := &models.Workspace{
 		ID:           uuid.New(),
@@ -183,7 +191,7 @@ func (s *workspaceService) Create(ctx context.Context, userID uuid.UUID, req *Cr
 		SourceType:   req.SourceType,
 		SourceURL:    req.SourceURL,
 		SourceBranch: req.SourceBranch,
-		Status:       models.WorkspaceStatusStopped,
+		Status:       models.WorkspaceStatusCreating, // Start as creating
 		CPULimit:     limits.MaxCPU,
 		MemoryLimit:  limits.MaxMemory,
 		StorageLimit: limits.MaxStorage,
@@ -197,9 +205,39 @@ func (s *workspaceService) Create(ctx context.Context, userID uuid.UUID, req *Cr
 		workspace.Template = "nodejs"
 	}
 
-	// Save to database
+	// Save to database first
 	if err := s.workspaceRepo.Create(ctx, workspace); err != nil {
 		return nil, err
+	}
+
+	// Create workspace in Kubernetes
+	if s.k8sManager != nil {
+		k8sWorkspace, err := s.k8sManager.CreateWorkspace(ctx, &kubernetes.CreateWorkspaceParams{
+			Name:      workspace.ID.String()[:8] + "-" + workspace.Name, // Use short ID + name
+			Template:  workspace.Template,
+			UserID:    userID.String(),
+			GitURL:    workspace.SourceURL,
+			GitBranch: workspace.SourceBranch,
+			CPU:       workspace.CPULimit,
+			Memory:    workspace.MemoryLimit,
+		})
+		if err != nil {
+			// Log error but don't fail - workspace is created in DB
+			logger.Error("Failed to create workspace in Kubernetes",
+				zap.String("workspace_id", workspace.ID.String()),
+				zap.Error(err))
+			// Update status to error
+			_ = s.workspaceRepo.UpdateStatus(ctx, workspace.ID, models.WorkspaceStatusError)
+			workspace.Status = models.WorkspaceStatusError
+		} else {
+			// Update workspace with K8s info
+			workspace.PodName = k8sWorkspace.Name
+			workspace.Status = models.WorkspaceStatusCreating
+
+			logger.Info("Workspace CR created in Kubernetes",
+				zap.String("workspace_id", workspace.ID.String()),
+				zap.String("k8s_name", k8sWorkspace.Name))
+		}
 	}
 
 	logger.Info("Workspace created",
@@ -322,8 +360,15 @@ func (s *workspaceService) Delete(ctx context.Context, userID, workspaceID uuid.
 		return apperrors.BadRequest("Cannot delete a running workspace. Stop it first.")
 	}
 
-	// TODO: Clean up Kubernetes resources if any exist
-	// s.k8sClient.DeleteWorkspace(ctx, workspace)
+	// Clean up Kubernetes resources if any exist
+	if s.k8sManager != nil && workspace.PodName != "" {
+		if err := s.k8sManager.DeleteWorkspace(ctx, workspace.PodName); err != nil {
+			logger.Warn("Failed to delete workspace from Kubernetes",
+				zap.String("workspace_id", workspaceID.String()),
+				zap.Error(err))
+			// Continue anyway - clean up DB record
+		}
+	}
 
 	// Soft delete in database
 	if err := s.workspaceRepo.Delete(ctx, workspaceID); err != nil {
@@ -359,37 +404,58 @@ func (s *workspaceService) Start(ctx context.Context, userID, workspaceID uuid.U
 		return nil, err
 	}
 
-	// TODO: Actually provision the workspace in Kubernetes
-	// This would be an async operation in production:
-	// 1. Create PersistentVolumeClaim for storage
-	// 2. Create Pod with code-server
-	// 3. Create Service and Ingress
-	// 4. Wait for pod to be ready
-	// 5. Update status to "running" and set ingress URL
+	// If we have a Kubernetes manager, poll for workspace status
+	if s.k8sManager != nil && workspace.PodName != "" {
+		// Wait for workspace to be ready (with 60 second timeout)
+		k8sWorkspace, err := s.k8sManager.WaitForWorkspaceReady(ctx, workspace.PodName, 60*time.Second)
+		if err != nil {
+			logger.Error("Workspace failed to start",
+				zap.String("workspace_id", workspaceID.String()),
+				zap.Error(err))
+			_ = s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusError)
+			return nil, apperrors.Internal("Workspace failed to start: " + err.Error())
+		}
 
-	// For now, simulate instant provisioning
-	// In production, a background worker would do this
-	ingressURL := "https://" + workspace.ID.String()[:8] + ".workspaces.devopsee.com"
+		// Update with real Kubernetes info
+		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
+			k8sWorkspace.Status.PodName,
+			k8sWorkspace.Status.PodIP,
+			k8sWorkspace.Status.URL,
+		); err != nil {
+			return nil, err
+		}
 
-	// Update with mock Kubernetes info
-	if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
-		"workspace-"+workspace.ID.String()[:8], // podName
-		"10.0.0.100",                            // podIP (mock)
-		ingressURL,                              // ingressURL
-	); err != nil {
-		return nil, err
+		// Update status to running
+		if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
+			return nil, err
+		}
+
+		logger.Info("Workspace started",
+			zap.String("workspace_id", workspaceID.String()),
+			zap.String("user_id", userID.String()),
+			zap.String("ingress_url", k8sWorkspace.Status.URL),
+		)
+	} else {
+		// Fallback for when K8s manager is not available (dev mode)
+		ingressURL := "http://ws-" + workspace.ID.String()[:8] + ".127.0.0.1.nip.io"
+
+		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
+			"workspace-"+workspace.ID.String()[:8],
+			"10.0.0.100",
+			ingressURL,
+		); err != nil {
+			return nil, err
+		}
+
+		if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
+			return nil, err
+		}
+
+		logger.Info("Workspace started (mock mode)",
+			zap.String("workspace_id", workspaceID.String()),
+			zap.String("user_id", userID.String()),
+		)
 	}
-
-	// Update status to running
-	if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
-		return nil, err
-	}
-
-	logger.Info("Workspace started",
-		zap.String("workspace_id", workspaceID.String()),
-		zap.String("user_id", userID.String()),
-		zap.String("ingress_url", ingressURL),
-	)
 
 	// Fetch updated workspace
 	return s.workspaceRepo.FindByID(ctx, workspaceID)
@@ -411,10 +477,15 @@ func (s *workspaceService) Stop(ctx context.Context, userID, workspaceID uuid.UU
 		return nil, apperrors.BadRequest("Workspace cannot be stopped in its current state: " + workspace.Status)
 	}
 
-	// TODO: Actually stop the workspace in Kubernetes
-	// 1. Delete the Pod (keeps PVC for storage)
-	// 2. Delete the Service
-	// 3. Update Ingress to show "stopped" page
+	// Delete workspace from Kubernetes (operator will clean up Pod/Service/Ingress)
+	if s.k8sManager != nil && workspace.PodName != "" {
+		if err := s.k8sManager.DeleteWorkspace(ctx, workspace.PodName); err != nil {
+			logger.Warn("Failed to delete workspace from Kubernetes",
+				zap.String("workspace_id", workspaceID.String()),
+				zap.Error(err))
+			// Continue anyway - workspace might already be deleted
+		}
+	}
 
 	// Update status to stopped
 	if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusStopped); err != nil {
@@ -445,5 +516,3 @@ func (s *workspaceService) getPlanLimits(plan string) PlanLimits {
 	}
 	return planLimits["free"] // Default to free plan
 }
-
-

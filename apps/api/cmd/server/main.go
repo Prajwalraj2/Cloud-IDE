@@ -55,6 +55,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/devopsee/api/internal/config"
+	"github.com/devopsee/api/internal/kubernetes"
 	"github.com/devopsee/api/internal/repository/postgres"
 	"github.com/devopsee/api/internal/repository/redis"
 	"github.com/devopsee/api/internal/router"
@@ -140,6 +141,24 @@ func main() {
 	}
 	defer rdb.Close()
 	logger.Info("Connected to Redis")
+
+	// =========================================================================
+	// STEP 4.5: INITIALIZE KUBERNETES CLIENT (Optional)
+	// =========================================================================
+	// Connect to Kubernetes cluster for workspace management
+	// If connection fails, the API will run in "mock" mode (no actual workspaces)
+
+	var k8sManager *kubernetes.WorkspaceManager
+	k8sClient, err := kubernetes.NewClient(kubernetes.DefaultOptions())
+	if err != nil {
+		logger.Warn("Failed to connect to Kubernetes - running in mock mode",
+			zap.Error(err))
+		// Create a mock manager so API still works
+		k8sManager = kubernetes.NewWorkspaceManager(kubernetes.NewMockClient())
+	} else {
+		k8sManager = kubernetes.NewWorkspaceManager(k8sClient)
+		logger.Info("Connected to Kubernetes cluster")
+	}
 
 	// =========================================================================
 	// STEP 5: CREATE FIBER APP
@@ -240,7 +259,7 @@ func main() {
 	//   const router = require('./routes');
 	//   app.use(router);
 
-	r := router.New(app, cfg, db, rdb)
+	r := router.New(app, cfg, db, rdb, k8sManager)
 	r.RegisterRoutes()
 
 	// =========================================================================
