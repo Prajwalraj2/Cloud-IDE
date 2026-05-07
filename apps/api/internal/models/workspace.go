@@ -39,6 +39,9 @@ const (
 	// WorkspaceStatusRunning - Workspace is active and accessible
 	WorkspaceStatusRunning = "running"
 
+	// WorkspaceStatusStopping - Workspace is being stopped
+	WorkspaceStatusStopping = "stopping"
+
 	// WorkspaceStatusStopped - Workspace is stopped (not consuming compute)
 	WorkspaceStatusStopped = "stopped"
 

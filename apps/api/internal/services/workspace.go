@@ -230,9 +230,16 @@ func (s *workspaceService) Create(ctx context.Context, userID uuid.UUID, req *Cr
 			_ = s.workspaceRepo.UpdateStatus(ctx, workspace.ID, models.WorkspaceStatusError)
 			workspace.Status = models.WorkspaceStatusError
 		} else {
-			// Update workspace with K8s info
+			// Update workspace with K8s info - MUST save to database!
 			workspace.PodName = k8sWorkspace.Name
 			workspace.Status = models.WorkspaceStatusCreating
+
+			// Save PodName to database so delete/stop operations can find the K8s resource
+			if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspace.ID, k8sWorkspace.Name, "", ""); err != nil {
+				logger.Error("Failed to save K8s info to database",
+					zap.String("workspace_id", workspace.ID.String()),
+					zap.Error(err))
+			}
 
 			logger.Info("Workspace CR created in Kubernetes",
 				zap.String("workspace_id", workspace.ID.String()),
@@ -259,6 +266,9 @@ func (s *workspaceService) GetByID(ctx context.Context, userID, workspaceID uuid
 	if err != nil {
 		return nil, err
 	}
+
+	// Sync status from Kubernetes if in transitional state
+	s.syncWorkspaceStatusFromK8s(ctx, workspace)
 
 	// Update last accessed time (async, don't block response)
 	go func() {
@@ -289,6 +299,11 @@ func (s *workspaceService) List(ctx context.Context, userID uuid.UUID, page, pag
 	workspaces, err := s.workspaceRepo.ListByUserID(ctx, userID, pageSize, offset)
 	if err != nil {
 		return nil, err
+	}
+
+	// Sync status from Kubernetes for workspaces in transitional states
+	for i := range workspaces {
+		s.syncWorkspaceStatusFromK8s(ctx, &workspaces[i])
 	}
 
 	// Get total count
@@ -355,19 +370,29 @@ func (s *workspaceService) Delete(ctx context.Context, userID, workspaceID uuid.
 		return err
 	}
 
-	// Can't delete a running workspace - must stop first
-	if workspace.Status == models.WorkspaceStatusRunning {
-		return apperrors.BadRequest("Cannot delete a running workspace. Stop it first.")
-	}
-
 	// Clean up Kubernetes resources if any exist
+	// We delete from K8s regardless of status - the operator will clean up Pod/Service/Ingress
 	if s.k8sManager != nil && workspace.PodName != "" {
+		logger.Info("Deleting workspace from Kubernetes",
+			zap.String("workspace_id", workspaceID.String()),
+			zap.String("pod_name", workspace.PodName))
+
 		if err := s.k8sManager.DeleteWorkspace(ctx, workspace.PodName); err != nil {
 			logger.Warn("Failed to delete workspace from Kubernetes",
 				zap.String("workspace_id", workspaceID.String()),
+				zap.String("pod_name", workspace.PodName),
 				zap.Error(err))
 			// Continue anyway - clean up DB record
+		} else {
+			logger.Info("Workspace CR deleted from Kubernetes",
+				zap.String("workspace_id", workspaceID.String()),
+				zap.String("pod_name", workspace.PodName))
 		}
+	} else {
+		logger.Warn("No K8s resource to delete",
+			zap.String("workspace_id", workspaceID.String()),
+			zap.String("pod_name", workspace.PodName),
+			zap.Bool("k8s_manager_nil", s.k8sManager == nil))
 	}
 
 	// Soft delete in database
@@ -515,4 +540,76 @@ func (s *workspaceService) getPlanLimits(plan string) PlanLimits {
 		return limits
 	}
 	return planLimits["free"] // Default to free plan
+}
+
+// syncWorkspaceStatusFromK8s fetches the current status from Kubernetes
+// and updates the database if the status has changed
+func (s *workspaceService) syncWorkspaceStatusFromK8s(ctx context.Context, workspace *models.Workspace) {
+	// Skip if no K8s manager or no pod name
+	if s.k8sManager == nil || workspace.PodName == "" {
+		return
+	}
+
+	// Only sync for transitional states
+	if workspace.Status != models.WorkspaceStatusCreating &&
+		workspace.Status != models.WorkspaceStatusStopping {
+		return
+	}
+
+	// Fetch current status from Kubernetes
+	k8sWorkspace, err := s.k8sManager.GetWorkspace(ctx, workspace.PodName)
+	if err != nil {
+		logger.Warn("Failed to get workspace status from Kubernetes",
+			zap.String("workspace_id", workspace.ID.String()),
+			zap.String("pod_name", workspace.PodName),
+			zap.Error(err))
+		return
+	}
+
+	// Map K8s phase to our status
+	var newStatus string
+	switch k8sWorkspace.Status.Phase {
+	case kubernetes.WorkspacePhaseRunning:
+		newStatus = models.WorkspaceStatusRunning
+	case kubernetes.WorkspacePhasePending, kubernetes.WorkspacePhaseStarting:
+		newStatus = models.WorkspaceStatusCreating
+	case kubernetes.WorkspacePhaseStopped:
+		newStatus = models.WorkspaceStatusStopped
+	case kubernetes.WorkspacePhaseStopping:
+		newStatus = models.WorkspaceStatusStopping
+	case kubernetes.WorkspacePhaseFailed:
+		newStatus = models.WorkspaceStatusError
+	default:
+		return // Unknown phase, don't update
+	}
+
+	// Only update if status changed
+	if newStatus != workspace.Status {
+		logger.Info("Syncing workspace status from Kubernetes",
+			zap.String("workspace_id", workspace.ID.String()),
+			zap.String("old_status", string(workspace.Status)),
+			zap.String("new_status", string(newStatus)),
+			zap.String("k8s_phase", k8sWorkspace.Status.Phase))
+
+		// Update database
+		if err := s.workspaceRepo.UpdateStatus(ctx, workspace.ID, newStatus); err != nil {
+			logger.Error("Failed to update workspace status in database",
+				zap.String("workspace_id", workspace.ID.String()),
+				zap.Error(err))
+			return
+		}
+
+		// Update the workspace object in memory
+		workspace.Status = newStatus
+
+		// Also update ingress URL if available
+		if k8sWorkspace.Status.URL != "" && workspace.IngressURL != k8sWorkspace.Status.URL {
+			_ = s.workspaceRepo.UpdateKubernetesInfo(ctx, workspace.ID,
+				workspace.PodName,
+				k8sWorkspace.Status.PodIP,
+				k8sWorkspace.Status.URL)
+			workspace.IngressURL = k8sWorkspace.Status.URL
+			workspace.PodIP = k8sWorkspace.Status.PodIP
+		}
+	}
 }

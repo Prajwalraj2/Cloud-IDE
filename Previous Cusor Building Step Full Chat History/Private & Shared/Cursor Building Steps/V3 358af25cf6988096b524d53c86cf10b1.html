@@ -1,0 +1,2889 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>V3</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="358af25c-f698-8096-b524-d53c86cf10b1" class="page sans"><header><h1 class="page-title" dir="auto">V3</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><hr id="358af25c-f698-8069-99ad-c4958ca05a57"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8005-8e72-d4240739e3d4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-801d-9671-ea7ccde37e54" class="">Me:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="358af25c-f698-8000-be74-fec4bf703de6" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">
+OK let it be 
+
+We will move to our next phase now 
+
+Lets see what to do next</code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80ca-8f78-fed1296ac590" class="toggle"><li><details open=""><summary>Reply</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-80ec-9578-dfa7fdd26872"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8066-a1af-fb5155a55794" class="">Great! Let&#x27;s see where we are and what&#x27;s next.</p></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-8046-9e07-da3105ff6a9a" class="">✅ What We&#x27;ve Completed</h2></div><div style="display:contents" dir="ltr"><table id="358af25c-f698-80d2-99d3-e9cb6ae0d03d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8023-85fa-d0d660a2b4ad"><th id="sZaI" class="simple-table-header-color simple-table-header">Phase</th><th id="hSj&gt;" class="simple-table-header-color simple-table-header">Status</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8014-803e-c6150baecec9"><td id="sZaI" class=""><strong>API Gateway (Control Plane)</strong></td><td id="hSj&gt;" class="">✅ Auth, Workspaces endpoints</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8002-b753-c079446c1780"><td id="sZaI" class=""><strong>Docker Images</strong></td><td id="hSj&gt;" class="">✅ Base, Node.js, Python, Go, React</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80de-97d7-ffe185ed2e4b"><td id="sZaI" class=""><strong>Kubernetes Operator</strong></td><td id="hSj&gt;" class="">✅ CRD, Controller, automatic Pod/Service/Ingress creation</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80eb-889c-c3663bb521b6"><td id="sZaI" class=""><strong>Manual Workspace Deployment</strong></td><td id="hSj&gt;" class="">✅ Working via <code>kubectl apply</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8050-b536-f629cf39ede4"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-80cf-8c6d-d2b3d67599bc" class="">🎯 Next Steps (Pick One)</h2></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-8091-a5c7-e1492df5bf9e" class=""><strong>Option A: Connect API to Operator</strong> ⭐ Recommended</h3></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8061-9819-ce641a6123fd" class="">Make the API Gateway actually create workspaces in Kubernetes when users call <code>POST /api/v1/workspaces</code>. This bridges the control plane with the data plane.</p></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-8010-81df-c9634a519a14" class=""><strong>Option B: Build Frontend UI</strong></h3></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80e3-af3d-c64fab19a7af" class="">Create a React/Next.js dashboard where users can:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8075-ad1e-c42b2ae15530" class="bulleted-list"><li style="list-style-type:disc">Sign up / Login</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-803b-9738-c47298be4f96" class="bulleted-list"><li style="list-style-type:disc">See their workspaces</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-809d-95e7-f8c8b116409e" class="bulleted-list"><li style="list-style-type:disc">Create new workspaces (Node.js, Python, React)</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8097-b895-f7db9817ae58" class="bulleted-list"><li style="list-style-type:disc">Open workspaces in browser</li></ul></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-8049-981e-f8ae0428af03" class=""><strong>Option C: Real-time Features</strong></h3></div><div style="display:contents" dir="auto"><p id="358af25c-f698-806d-8ca6-c88f21efa740" class="">Add WebSocket support for:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80c8-aa8f-f895d4320df3" class="bulleted-list"><li style="list-style-type:disc">Live terminal streaming</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80c3-96c2-d1868407143e" class="bulleted-list"><li style="list-style-type:disc">Workspace status updates</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8041-9f89-d3cace492ae3" class="bulleted-list"><li style="list-style-type:disc">Collaborative editing foundations</li></ul></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-802c-a7e0-dc46b8dfe4c4" class=""><strong>Option D: DevOps (CI/CD &amp; Helm)</strong></h3></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-803b-bf71-f32a24cb2c8d" class="bulleted-list"><li style="list-style-type:disc">GitHub Actions for automated builds</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-806c-88d0-f9c5d414bb2f" class="bulleted-list"><li style="list-style-type:disc">Helm charts for production deployment</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8076-8e64-d919e68c3536" class="bulleted-list"><li style="list-style-type:disc">Image registry setup</li></ul></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-80a4-8971-f95df8d19c91"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8063-b751-c26fa931975d" class=""><strong>Which one would you like to tackle next?</strong></p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80a0-9ac2-de077fdb9c8d" class="">I&#x27;d recommend <strong>Option A</strong> (Connect API to Operator) since it makes the system actually usable end-to-end, but it&#x27;s your call!</p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-802c-a257-e34cd849ed86" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-800a-9d65-e47afcea9a2b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80ad-aaa1-de53f470eb22" class="">Me:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-808f-b104-d1357936b920" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Yes we will go this now
+
+Option A: Connect API to Operator ⭐ Recommended
+Make the API Gateway actually create workspaces in Kubernetes when users call POST /api/v1/workspaces. This bridges the control plane with the data plane.
+
+First lets understand what are the files you are going to create / update and all 
+
+inorder to implement this.</code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8084-923b-eea127a1799c" class="toggle"><li><details open=""><summary>AI Thinking</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-8003-9784-e784da35eb7b"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80fa-9c76-f7b02e4b5110" class="">The user wants to understand the implementation plan for connecting the API to the Kubernetes Operator. Let me explain what files need to be created/updated and how the flow will work.</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8084-a9a1-dd7606d27ce1" class="">Currently:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-805a-acdc-c111f0835611" class="bulleted-list"><li style="list-style-type:disc">The API has workspace endpoints that save to PostgreSQL</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80e0-aa3f-ec788617e192" class="bulleted-list"><li style="list-style-type:disc">The Operator watches for Workspace CRs and creates Pods/Services/Ingresses</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80d3-af24-dd17ca83eedc" class="bulleted-list"><li style="list-style-type:disc">These two systems are not connected</li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80aa-a00c-c9d7107f6303" class="">To connect them, we need:</p></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80af-bd9f-f68082556bbd" class="numbered-list" start="1"><li>A Kubernetes client in the API that can create/delete Workspace CRs</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80d8-9038-fa0b5fa52db1" class="numbered-list" start="2"><li>Update the workspace service to call the Kubernetes API</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8060-9ce8-cf9b2f6d8173" class="numbered-list" start="3"><li>Update the workspace repository to sync with Kubernetes status</li></ol></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80bd-a0e4-db384ef73a00" class="">Let me outline the files and changes needed.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-802f-8df7-d1c6adec3995" class="toggle"><li><details open=""><summary>Reply ( Important ) </summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-800d-8f45-e8b601cb2f4f"/></div><div style="display:contents" dir="auto"><h1 id="358af25c-f698-80c2-9ee1-e273877ffe46" class="">Connecting API to Kubernetes Operator - Implementation Plan</h1></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-805c-b2f2-e59fede0949b" class="">🎯 The Goal</h2></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80c5-9d20-c4db1abba8b5" class="">Currently these are <strong>two separate systems</strong>:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80d6-a3ed-f4b0e7cba8ea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">┌─────────────────────┐          ┌─────────────────────┐
+│   API Gateway       │          │  Kubernetes Cluster │
+│                     │    ❌    │                     │
+│ POST /workspaces    │ ──────── │  Workspace CRs      │
+│ (saves to Postgres) │  NO LINK │  (creates Pods)     │
+└─────────────────────┘          └─────────────────────┘</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d1-8d53-e86323e3b1ba" class="">After this, they&#x27;ll be <strong>connected</strong>:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8036-aaa2-c3eb395fad55" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">┌─────────────────────┐          ┌─────────────────────┐
+│   API Gateway       │          │  Kubernetes Cluster │
+│                     │    ✅    │                     │
+│ POST /workspaces    │ ──────── │  Workspace CRs      │
+│ (saves to Postgres  │  CREATES │  (creates Pods)     │
+│  + creates CR)      │          │                     │
+└─────────────────────┘          └─────────────────────┘</code></pre></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8068-9393-ede88fbebb50"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-80d6-87fd-da601d1fc22c" class="">📁 Files to Create/Update</h2></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-8099-b9d1-c534a1ea8400" class=""><strong>NEW FILES</strong> (3 files)</h3></div><div style="display:contents" dir="ltr"><table id="358af25c-f698-8076-a9fb-e952bc6aeca5" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8086-a079-daecb07e0d1c"><th id="wAEM" class="simple-table-header-color simple-table-header">File</th><th id="]R]N" class="simple-table-header-color simple-table-header">Purpose</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8008-8c25-c7bd08501270"><td id="wAEM" class=""><code>apps/api/internal/kubernetes/client.go</code></td><td id="]R]N" class="">Kubernetes client wrapper - connects to cluster</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-800e-91c7-c908661af8b5"><td id="wAEM" class=""><code>apps/api/internal/kubernetes/workspace.go</code></td><td id="]R]N" class="">Workspace CR operations (Create, Get, Delete, List)</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8049-8320-c8a6110465ae"><td id="wAEM" class=""><code>apps/api/internal/kubernetes/types.go</code></td><td id="]R]N" class="">Go structs matching our Workspace CRD</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-80a6-b1c6-c92ac9eb58c6" class=""><strong>UPDATE FILES</strong> (4 files)</h3></div><div style="display:contents" dir="ltr"><table id="358af25c-f698-8068-8e84-f9474772474f" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="358af25c-f698-804c-9e63-cfcfe6ea211d"><th id="mVfx" class="simple-table-header-color simple-table-header">File</th><th id="Z[yE" class="simple-table-header-color simple-table-header">Changes</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80cb-8828-e0abd31d0f8c"><td id="mVfx" class=""><code>apps/api/internal/services/workspace.go</code></td><td id="Z[yE" class="">Call Kubernetes client when creating/deleting workspaces</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-800f-8741-f2b4bd6dbaf6"><td id="mVfx" class=""><code>apps/api/internal/router/router.go</code></td><td id="Z[yE" class="">Initialize Kubernetes client and pass to services</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-805d-a46b-f041e90cfb02"><td id="mVfx" class=""><code>apps/api/cmd/server/main.go</code></td><td id="Z[yE" class="">Initialize Kubernetes connection on startup</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80bb-9ec6-e98c81e798fb"><td id="mVfx" class=""><code>apps/api/go.mod</code></td><td id="Z[yE" class="">Add <code>k8s.io/client-go</code> dependency</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8042-873a-db8244025504"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-80a0-809b-e8313e228fe1" class="">🔄 New Flow (After Implementation)</h2></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8076-a9de-d7ac8bba717c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User calls POST /api/v1/workspaces
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  1. WorkspaceHandler.Create()       │
+│     - Validates request             │
+└─────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  2. WorkspaceService.Create()       │
+│     - Check user limits             │
+│     - Save to PostgreSQL            │
+│     - Call kubernetes.CreateCR()  ◀──── NEW!
+└─────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  3. Kubernetes API                  │
+│     - Creates Workspace CR          │
+└─────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  4. Workspace Operator (watching)   │
+│     - Sees new CR                   │
+│     - Creates Pod, Service, Ingress │
+│     - Updates CR status             │
+└─────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  5. API polls/watches status        │
+│     - Updates PostgreSQL with URL   │
+│     - Returns URL to user           │
+└─────────────────────────────────────┘</code></pre></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8098-8204-fd9c5b8f6bf2"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-80e9-ad9e-e422349d2149" class="">📋 Implementation Order</h2></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80a8-b84c-d14a581f3765" class="numbered-list" start="1"><li><strong>Add Kubernetes client dependency</strong> (<code>go.mod</code>)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8001-b7b8-cd864ba55e91" class="numbered-list" start="2"><li><strong>Create types</strong> (<code>types.go</code>) - matching our CRD</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-804f-8463-d386852b8ac7" class="numbered-list" start="3"><li><strong>Create client</strong> (<code>client.go</code>) - connect to cluster</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8071-8e61-e99e9bc8f7f3" class="numbered-list" start="4"><li><strong>Create workspace operations</strong> (<code>workspace.go</code>) - CRUD for Workspace CRs</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8047-8c83-cdd1ef0d552a" class="numbered-list" start="5"><li><strong>Update service</strong> (<code>workspace.go</code>) - integrate K8s calls</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80ae-a46a-e84181bc72d7" class="numbered-list" start="6"><li><strong>Update router</strong> (<code>router.go</code>) - wire everything together</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80d8-87ab-fee028b424de" class="numbered-list" start="7"><li><strong>Update main</strong> (<code>main.go</code>) - initialize K8s client</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8011-8938-e85030505399" class="numbered-list" start="8"><li><strong>Test end-to-end</strong></li></ol></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-803e-ba84-f5ecd9017d94"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-809a-9d0f-c8f9a57a9a78" class="">🤔 Questions Before We Start</h2></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80da-b677-cf3bc367afe2" class="numbered-list" start="1"><li><strong>Where will the API run?</strong><div style="display:contents" dir="auto"><ul id="358af25c-f698-80ec-abc2-e96189f26c37" class="bulleted-list"><li style="list-style-type:disc"><strong>Inside Kubernetes</strong> (as a Pod) → Uses in-cluster config automatically</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-809c-8ddc-c4e9b98dcfdc" class="bulleted-list"><li style="list-style-type:disc"><strong>Outside Kubernetes</strong> (local dev) → Uses <code>~/.kube/config</code></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d9-8d44-e2bdf4a7b84d" class="">I&#x27;ll implement <strong>both</strong> so it works in either environment.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-806f-bf8c-e117ee198f62" class="numbered-list" start="2"><li><strong>Status sync strategy?</strong><div style="display:contents" dir="auto"><ul id="358af25c-f698-80ed-87b5-f6d6cfa7e81a" class="bulleted-list"><li style="list-style-type:disc"><strong>Option A</strong>: API polls Kubernetes periodically for workspace status</li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8017-9551-e8432a0f04cf" class="bulleted-list"><li style="list-style-type:disc"><strong>Option B</strong>: API watches Kubernetes for real-time updates (more complex)</li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8019-9c3e-db196d46081b" class="">I&#x27;ll start with <strong>Option A</strong> (polling) for simplicity.</p></div></li></ol></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8057-ac66-d817ccc5daae"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-800e-b128-fa982e700492" class=""><strong>Ready to start implementation?</strong> I&#x27;ll go file by file and explain what each does.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80ef-b0c0-fc830096edeb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8010-8883-dd8ed466b59a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8033-b2e4-d82db371f75c" class="">Me:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-805e-8c21-c7a8478b1d9a" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">Where will the API run?
+Inside Kubernetes (as a Pod) → Uses in-cluster config automatically
+Outside Kubernetes (local dev) → Uses ~/.kube/config
+
+I am not sure
+
+Status sync strategy?
+Option A: API polls Kubernetes periodically for workspace status
+Option B: API watches Kubernetes for real-time updates (more complex)
+
+
+
+Do whatever you feel is good.
+Start the implementation</code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80ae-8cb8-d0df504665c2" class="toggle"><li><details open=""><summary>Reply</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-80d7-9034-f3db1da75757"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8066-86c5-fc56a61d6c0b" class="">All files are created and updated with no linter errors. Here&#x27;s a summary:</p></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-80fa-a14a-f98bb8f77f17"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-805e-bc1d-d2c5f6b27a87" class="">✅ Implementation Complete!</h2></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-801f-9205-e711ea0a3f55" class="">Files Created (3 new files):</h3></div><div style="display:contents" dir="ltr"><table id="358af25c-f698-8022-8a0c-cc9610f85d28" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="358af25c-f698-804b-805c-d957ea74550c"><th id="GWkK" class="simple-table-header-color simple-table-header">File</th><th id="ma@=" class="simple-table-header-color simple-table-header">Purpose</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8063-acb9-d4c73fe69b1a"><td id="GWkK" class=""><code>apps/api/internal/kubernetes/types.go</code></td><td id="ma@=" class="">Workspace CRD Go structs</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80df-b1c2-e93617fe0ea2"><td id="GWkK" class=""><code>apps/api/internal/kubernetes/client.go</code></td><td id="ma@=" class="">K8s client wrapper (in-cluster + kubeconfig support)</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8085-97c5-f59f6ea8e3be"><td id="GWkK" class=""><code>apps/api/internal/kubernetes/workspace.go</code></td><td id="ma@=" class="">Workspace CR CRUD operations</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-800b-9a07-cd4eedab9bb2" class="">Files Updated (4 files):</h3></div><div style="display:contents" dir="ltr"><table id="358af25c-f698-80f2-9e05-c9bb8d08469d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="358af25c-f698-808a-901d-ce904186ac54"><th id="&gt;PMf" class="simple-table-header-color simple-table-header">File</th><th id="?^\m" class="simple-table-header-color simple-table-header">Changes</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8028-87fb-e79dcd632679"><td id="&gt;PMf" class=""><code>apps/api/go.mod</code></td><td id="?^\m" class="">Added <code>k8s.io/apimachinery</code> and <code>k8s.io/client-go</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80cf-847d-f1b450a605fc"><td id="&gt;PMf" class=""><code>apps/api/internal/services/workspace.go</code></td><td id="?^\m" class="">Integrated K8s calls in Create/Start/Stop/Delete</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-8071-8a44-f34d03dcfcf2"><td id="&gt;PMf" class=""><code>apps/api/internal/router/router.go</code></td><td id="?^\m" class="">Added K8sManager dependency</td></tr></div><div style="display:contents" dir="ltr"><tr id="358af25c-f698-80e5-aa6b-ce9c57e9123c"><td id="&gt;PMf" class=""><code>apps/api/cmd/server/main.go</code></td><td id="?^\m" class="">Initialize K8s client on startup</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-80b5-8a21-dbda27b23e14"/></div><div style="display:contents" dir="auto"><h2 id="358af25c-f698-80ab-a989-f77bc8d8156b" class="">🧪 Test It!</h2></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80fb-b2b3-cf2efc87066e" class="">Run these commands to test the integration:</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80ff-906e-f365753f7c33" class=""><strong>Step 1: Download Go dependencies</strong></p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80d0-bf90-edb41001e320" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">cd &quot;C:\\Users\\PrajwalRaj\\Desktop\\DevOpsee Proje\\Cloud IDE\\apps\\api&quot;
+go mod tidy</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80eb-acbe-d184280f05a0" class=""><strong>Step 2: Start the API server</strong></p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8056-86d9-d4258176cfbe" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">go run cmd/server/main.go</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8050-bb9a-fbb369488ee6" class="">You should see logs like:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8003-b95f-d13885a2d26a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Connected to PostgreSQL
+Connected to Redis
+Connected to Kubernetes cluster  ← This means it worked!
+Server listening :8081</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8007-acd0-dc8a3090d5e7" class=""><strong>Step 3: Test creating a workspace via API</strong> (in another terminal)</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80cc-9063-d62a2e858034" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all"># First, register and login to get a token
+curl -X POST &lt;http://localhost:8081/api/v1/auth/register&gt; -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;email&quot;:&quot;test@example.com&quot;,&quot;password&quot;:&quot;password123&quot;,&quot;name&quot;:&quot;Test User&quot;}&#x27;
+
+# Then create a workspace (use the token from login)
+curl -X POST &lt;http://localhost:8081/api/v1/workspaces&gt; -H &quot;Content-Type: application/json&quot; -H &quot;Authorization: Bearer YOUR_TOKEN&quot; -d &#x27;{&quot;name&quot;:&quot;my-react-app&quot;,&quot;template&quot;:&quot;react&quot;}&#x27;</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d1-9c4c-ee881ac2bbfc" class=""><strong>Step 4: Verify in Kubernetes</strong></p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8010-a244-dd0d26696ea0" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">kubectl get ws -n devopsee-workspaces</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80ab-9682-c72404ce009a" class="">You should see your workspace created! 🎉</p></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8016-b114-ca92a6b14ec6"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80cc-b1ed-cdfabb6de92e" class="">Would you like me to help you test this, or shall we move on to the next phase (Frontend UI)?</p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8061-8586-d17eea47dbbe" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-801b-9ee6-f36b7afe7ae4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8039-814d-ef7ed598f9a6" class="">AI Steps:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-809b-8d0d-c16bb62176ad" class="toggle"><li><details open=""><summary>Add Kubernetes dependency to go.mod: <code>apps\api\go.mod</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-8061-a34b-f8f725882679"/></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="358af25c-f698-8010-9391-e905a0ca4901" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">module github.com/devopsee/api
+
+go 1.25.5
+
+require (
+	github.com/go-playground/validator/v10 v10.30.1
+	github.com/gofiber/fiber/v2 v2.52.10
+	github.com/golang-jwt/jwt/v5 v5.3.0
+	github.com/google/uuid v1.6.0
+	github.com/jackc/pgx/v5 v5.8.0
+	github.com/redis/go-redis/v9 v9.17.2
+	github.com/spf13/viper v1.21.0
+	go.uber.org/zap v1.27.1
+	golang.org/x/crypto v0.46.0
+	gorm.io/gorm v1.31.1
+	k8s.io/apimachinery v0.29.0
+	k8s.io/client-go v0.29.0
+)
+
+require (
+	github.com/andybalholm/brotli v1.1.0 // indirect
+	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f // indirect
+	github.com/emicklei/go-restful/v3 v3.11.0 // indirect
+	github.com/fsnotify/fsnotify v1.9.0 // indirect
+	github.com/gabriel-vasile/mimetype v1.4.12 // indirect
+	github.com/go-logr/logr v1.3.0 // indirect
+	github.com/go-openapi/jsonpointer v0.19.6 // indirect
+	github.com/go-openapi/jsonreference v0.20.2 // indirect
+	github.com/go-openapi/swag v0.22.3 // indirect
+	github.com/go-playground/locales v0.14.1 // indirect
+	github.com/go-playground/universal-translator v0.18.1 // indirect
+	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
+	github.com/gogo/protobuf v1.3.2 // indirect
+	github.com/golang/protobuf v1.5.3 // indirect
+	github.com/google/gnostic-models v0.6.8 // indirect
+	github.com/google/gofuzz v1.2.0 // indirect
+	github.com/imdario/mergo v0.3.6 // indirect
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
+	github.com/jackc/puddle/v2 v2.2.2 // indirect
+	github.com/jinzhu/inflection v1.0.0 // indirect
+	github.com/jinzhu/now v1.1.5 // indirect
+	github.com/josharian/intern v1.0.0 // indirect
+	github.com/json-iterator/go v1.1.12 // indirect
+	github.com/klauspost/compress v1.17.9 // indirect
+	github.com/leodido/go-urn v1.4.0 // indirect
+	github.com/mailru/easyjson v0.7.7 // indirect
+	github.com/mattn/go-colorable v0.1.13 // indirect
+	github.com/mattn/go-isatty v0.0.20 // indirect
+	github.com/mattn/go-runewidth v0.0.16 // indirect
+	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+	github.com/modern-go/reflect2 v1.0.2 // indirect
+	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
+	github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c // indirect
+	github.com/rivo/uniseg v0.2.0 // indirect
+	github.com/sagikazarmark/locafero v0.11.0 // indirect
+	github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8 // indirect
+	github.com/spf13/afero v1.15.0 // indirect
+	github.com/spf13/cast v1.10.0 // indirect
+	github.com/spf13/pflag v1.0.10 // indirect
+	github.com/subosito/gotenv v1.6.0 // indirect
+	github.com/tinylib/msgp v1.2.5 // indirect
+	github.com/valyala/bytebufferpool v1.0.0 // indirect
+	github.com/valyala/fasthttp v1.51.0 // indirect
+	github.com/valyala/tcplisten v1.0.0 // indirect
+	go.uber.org/multierr v1.10.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.4 // indirect
+	golang.org/x/net v0.47.0 // indirect
+	golang.org/x/oauth2 v0.10.0 // indirect
+	golang.org/x/sync v0.19.0 // indirect
+	golang.org/x/sys v0.39.0 // indirect
+	golang.org/x/term v0.38.0 // indirect
+	golang.org/x/text v0.32.0 // indirect
+	golang.org/x/time v0.3.0 // indirect
+	google.golang.org/appengine v1.6.7 // indirect
+	google.golang.org/protobuf v1.31.0 // indirect
+	gopkg.in/inf.v0 v0.9.1 // indirect
+	gopkg.in/yaml.v2 v2.4.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
+	k8s.io/api v0.29.0 // indirect
+	k8s.io/klog/v2 v2.110.1 // indirect
+	k8s.io/kube-openapi v0.0.0-20231010175941-2dd684a91f00 // indirect
+	k8s.io/utils v0.0.0-20230726121419-3b25d923346b // indirect
+	sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd // indirect
+	sigs.k8s.io/structured-merge-diff/v4 v4.4.1 // indirect
+	sigs.k8s.io/yaml v1.3.0 // indirect
+)
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80a6-80a9-cb4e192aa085" class="toggle"><li><details open=""><summary>Create kubernetes/types.go: <code>apps\api\internal\kubernetes\types.go</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-80cf-aa94-e41601cd72b7"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8061-abc1-c2b56ce847eb" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: kubernetes
+// File: types.go
+// =============================================================================
+//
+// PURPOSE:
+// Defines Go structs that mirror our Workspace CRD (Custom Resource Definition).
+// These structs allow us to create, read, and manipulate Workspace resources
+// in Kubernetes using typed Go code.
+//
+// These types MUST match the CRD schema defined in k8s/operator/crd.yaml
+// and the types in apps/workspace-operator/api/v1alpha1/workspace_types.go
+//
+// =============================================================================
+
+package kubernetes
+
+import (
+	metav1 &quot;k8s.io/apimachinery/pkg/apis/meta/v1&quot;
+	&quot;k8s.io/apimachinery/pkg/runtime/schema&quot;
+)
+
+// =============================================================================
+// GROUP VERSION RESOURCE
+// =============================================================================
+
+// WorkspaceGVR defines the Group, Version, Resource for our Workspace CRD
+var WorkspaceGVR = schema.GroupVersionResource{
+	Group:    &quot;devopsee.io&quot;,
+	Version:  &quot;v1alpha1&quot;,
+	Resource: &quot;workspaces&quot;,
+}
+
+// =============================================================================
+// WORKSPACE SPEC - What the user wants (desired state)
+// =============================================================================
+
+// WorkspaceResourceSpec defines CPU and memory limits
+type WorkspaceResourceSpec struct {
+	// CPU limit (e.g., &quot;500m&quot;, &quot;1&quot;, &quot;2&quot;)
+	CPU string `json:&quot;cpu,omitempty&quot;`
+
+	// Memory limit (e.g., &quot;512Mi&quot;, &quot;1Gi&quot;, &quot;2Gi&quot;)
+	Memory string `json:&quot;memory,omitempty&quot;`
+}
+
+// WorkspaceEnvVar represents an environment variable
+type WorkspaceEnvVar struct {
+	Name  string `json:&quot;name&quot;`
+	Value string `json:&quot;value&quot;`
+}
+
+// WorkspaceSpec defines the desired state of a Workspace
+type WorkspaceSpec struct {
+	// Template specifies which workspace image to use (nodejs, python, go, react)
+	Template string `json:&quot;template&quot;`
+
+	// UserID is the ID of the user who owns this workspace
+	UserID string `json:&quot;userId,omitempty&quot;`
+
+	// GitURL is the repository to clone into the workspace
+	GitURL string `json:&quot;gitUrl,omitempty&quot;`
+
+	// GitBranch is the branch to checkout (default: main)
+	GitBranch string `json:&quot;gitBranch,omitempty&quot;`
+
+	// Resources defines CPU and memory limits
+	Resources WorkspaceResourceSpec `json:&quot;resources,omitempty&quot;`
+
+	// Env is a list of environment variables to set
+	Env []WorkspaceEnvVar `json:&quot;env,omitempty&quot;`
+}
+
+// =============================================================================
+// WORKSPACE STATUS - Current state (managed by operator)
+// =============================================================================
+
+// WorkspaceStatus defines the observed state of a Workspace
+type WorkspaceStatus struct {
+	// Phase is the current phase (Pending, Starting, Running, Stopping, Stopped, Failed)
+	Phase string `json:&quot;phase,omitempty&quot;`
+
+	// URL is the access URL for the workspace
+	URL string `json:&quot;url,omitempty&quot;`
+
+	// PodIP is the internal IP of the workspace pod
+	PodIP string `json:&quot;podIP,omitempty&quot;`
+
+	// PodName is the name of the workspace pod
+	PodName string `json:&quot;podName,omitempty&quot;`
+
+	// Message is a human-readable message about the current state
+	Message string `json:&quot;message,omitempty&quot;`
+
+	// StartedAt is when the workspace started running
+	StartedAt *metav1.Time `json:&quot;startedAt,omitempty&quot;`
+
+	// LastUpdated is the last time the status was updated
+	LastUpdated *metav1.Time `json:&quot;lastUpdated,omitempty&quot;`
+}
+
+// =============================================================================
+// WORKSPACE - The main resource type
+// =============================================================================
+
+// Workspace represents our custom Workspace resource
+type Workspace struct {
+	metav1.TypeMeta   `json:&quot;,inline&quot;`
+	metav1.ObjectMeta `json:&quot;metadata,omitempty&quot;`
+
+	Spec   WorkspaceSpec   `json:&quot;spec,omitempty&quot;`
+	Status WorkspaceStatus `json:&quot;status,omitempty&quot;`
+}
+
+// WorkspaceList contains a list of Workspace resources
+type WorkspaceList struct {
+	metav1.TypeMeta `json:&quot;,inline&quot;`
+	metav1.ListMeta `json:&quot;metadata,omitempty&quot;`
+
+	Items []Workspace `json:&quot;items&quot;`
+}
+
+// =============================================================================
+// WORKSPACE PHASES (Constants matching the operator)
+// =============================================================================
+
+const (
+	WorkspacePhasePending     = &quot;Pending&quot;
+	WorkspacePhaseStarting    = &quot;Starting&quot;
+	WorkspacePhaseRunning     = &quot;Running&quot;
+	WorkspacePhaseStopping    = &quot;Stopping&quot;
+	WorkspacePhaseStopped     = &quot;Stopped&quot;
+	WorkspacePhaseFailed      = &quot;Failed&quot;
+	WorkspacePhaseTerminating = &quot;Terminating&quot;
+)
+
+// =============================================================================
+// WORKSPACE TEMPLATES (Supported workspace types)
+// =============================================================================
+
+const (
+	WorkspaceTemplateNodeJS = &quot;nodejs&quot;
+	WorkspaceTemplatePython = &quot;python&quot;
+	WorkspaceTemplateGo     = &quot;go&quot;
+	WorkspaceTemplateReact  = &quot;react&quot;
+)
+
+// ValidTemplates returns a list of valid workspace templates
+func ValidTemplates() []string {
+	return []string{
+		WorkspaceTemplateNodeJS,
+		WorkspaceTemplatePython,
+		WorkspaceTemplateGo,
+		WorkspaceTemplateReact,
+	}
+}
+
+// IsValidTemplate checks if a template name is valid
+func IsValidTemplate(template string) bool {
+	for _, t := range ValidTemplates() {
+		if t == template {
+			return true
+		}
+	}
+	return false
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8019-8fee-ec0b81d4269a" class="toggle"><li><details open=""><summary>Create kubernetes/client.go: <code>apps\api\internal\kubernetes\client.go</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-8052-8053-e72399bbedfa"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8009-b621-dceb57605981" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: kubernetes
+// File: client.go
+// =============================================================================
+//
+// PURPOSE:
+// Provides a Kubernetes client wrapper that can connect to a cluster in two ways:
+// 1. In-cluster: When the API runs inside Kubernetes (as a Pod)
+// 2. Out-of-cluster: When running locally for development (~/.kube/config)
+//
+// This allows the same code to work in both development and production.
+//
+// =============================================================================
+
+package kubernetes
+
+import (
+	&quot;fmt&quot;
+	&quot;os&quot;
+	&quot;path/filepath&quot;
+
+	&quot;go.uber.org/zap&quot;
+	&quot;k8s.io/client-go/dynamic&quot;
+	&quot;k8s.io/client-go/kubernetes&quot;
+	&quot;k8s.io/client-go/rest&quot;
+	&quot;k8s.io/client-go/tools/clientcmd&quot;
+
+	&quot;github.com/devopsee/api/pkg/logger&quot;
+)
+
+// =============================================================================
+// CLIENT STRUCT
+// =============================================================================
+
+// Client wraps Kubernetes clients for interacting with the cluster
+type Client struct {
+	// Standard Kubernetes client (for Pods, Services, etc.)
+	Clientset *kubernetes.Clientset
+
+	// Dynamic client (for custom resources like Workspace)
+	Dynamic dynamic.Interface
+
+	// REST config (for creating additional clients if needed)
+	Config *rest.Config
+
+	// Namespace where workspaces are created
+	WorkspaceNamespace string
+}
+
+// =============================================================================
+// CLIENT OPTIONS
+// =============================================================================
+
+// ClientOptions configures the Kubernetes client
+type ClientOptions struct {
+	// KubeconfigPath is the path to the kubeconfig file (for out-of-cluster)
+	// If empty, uses default (~/.kube/config)
+	KubeconfigPath string
+
+	// InCluster forces in-cluster configuration
+	// If false, tries in-cluster first, then falls back to kubeconfig
+	InCluster bool
+
+	// WorkspaceNamespace is the namespace where workspaces are created
+	// Default: &quot;devopsee-workspaces&quot;
+	WorkspaceNamespace string
+}
+
+// DefaultOptions returns default client options
+func DefaultOptions() *ClientOptions {
+	return &amp;ClientOptions{
+		WorkspaceNamespace: &quot;devopsee-workspaces&quot;,
+	}
+}
+
+// =============================================================================
+// CLIENT CONSTRUCTOR
+// =============================================================================
+
+// NewClient creates a new Kubernetes client
+// It automatically detects whether it&#x27;s running in-cluster or out-of-cluster
+func NewClient(opts *ClientOptions) (*Client, error) {
+	if opts == nil {
+		opts = DefaultOptions()
+	}
+
+	// Set default namespace
+	if opts.WorkspaceNamespace == &quot;&quot; {
+		opts.WorkspaceNamespace = &quot;devopsee-workspaces&quot;
+	}
+
+	var config *rest.Config
+	var err error
+
+	// Try to get configuration
+	if opts.InCluster {
+		// Force in-cluster config
+		config, err = rest.InClusterConfig()
+		if err != nil {
+			return nil, fmt.Errorf(&quot;failed to get in-cluster config: %w&quot;, err)
+		}
+		logger.Info(&quot;Using in-cluster Kubernetes configuration&quot;)
+	} else {
+		// Try in-cluster first, fall back to kubeconfig
+		config, err = rest.InClusterConfig()
+		if err != nil {
+			// Not in cluster, try kubeconfig
+			kubeconfigPath := opts.KubeconfigPath
+			if kubeconfigPath == &quot;&quot; {
+				// Use default kubeconfig path
+				homeDir, err := os.UserHomeDir()
+				if err != nil {
+					return nil, fmt.Errorf(&quot;failed to get home directory: %w&quot;, err)
+				}
+				kubeconfigPath = filepath.Join(homeDir, &quot;.kube&quot;, &quot;config&quot;)
+			}
+
+			config, err = clientcmd.BuildConfigFromFlags(&quot;&quot;, kubeconfigPath)
+			if err != nil {
+				return nil, fmt.Errorf(&quot;failed to build config from kubeconfig: %w&quot;, err)
+			}
+			logger.Info(&quot;Using kubeconfig for Kubernetes configuration&quot;,
+				zap.String(&quot;path&quot;, kubeconfigPath))
+		} else {
+			logger.Info(&quot;Using in-cluster Kubernetes configuration&quot;)
+		}
+	}
+
+	// Create standard clientset
+	clientset, err := kubernetes.NewForConfig(config)
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to create kubernetes clientset: %w&quot;, err)
+	}
+
+	// Create dynamic client (for CRDs)
+	dynamicClient, err := dynamic.NewForConfig(config)
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to create dynamic client: %w&quot;, err)
+	}
+
+	// Verify connection by getting server version
+	version, err := clientset.Discovery().ServerVersion()
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to connect to Kubernetes cluster: %w&quot;, err)
+	}
+	logger.Info(&quot;Connected to Kubernetes cluster&quot;,
+		zap.String(&quot;version&quot;, version.String()),
+		zap.String(&quot;workspace_namespace&quot;, opts.WorkspaceNamespace))
+
+	return &amp;Client{
+		Clientset:          clientset,
+		Dynamic:            dynamicClient,
+		Config:             config,
+		WorkspaceNamespace: opts.WorkspaceNamespace,
+	}, nil
+}
+
+// =============================================================================
+// HEALTH CHECK
+// =============================================================================
+
+// HealthCheck verifies the connection to the Kubernetes cluster
+func (c *Client) HealthCheck() error {
+	_, err := c.Clientset.Discovery().ServerVersion()
+	if err != nil {
+		return fmt.Errorf(&quot;kubernetes cluster unreachable: %w&quot;, err)
+	}
+	return nil
+}
+
+// =============================================================================
+// OPTIONAL: Mock Client for Testing
+// =============================================================================
+
+// NewMockClient creates a client that doesn&#x27;t connect to any cluster
+// Useful for testing when Kubernetes is not available
+func NewMockClient() *Client {
+	return &amp;Client{
+		WorkspaceNamespace: &quot;devopsee-workspaces&quot;,
+		// Clientset and Dynamic will be nil - check before using
+	}
+}
+
+// IsMock returns true if this is a mock client
+func (c *Client) IsMock() bool {
+	return c.Clientset == nil || c.Dynamic == nil
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8089-827f-e67fc8ebe217" class="toggle"><li><details open=""><summary>Create kubernetes/workspace.go: <code>apps\api\internal\kubernetes\workspace.go</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-8065-85c1-c7cebf300378"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8055-85bc-fd9b6626729b" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: kubernetes
+// File: workspace.go
+// =============================================================================
+//
+// PURPOSE:
+// Provides CRUD operations for Workspace custom resources in Kubernetes.
+// This is the bridge between our API and the Kubernetes Operator.
+//
+// When a user creates a workspace via the API:
+// 1. API saves metadata to PostgreSQL
+// 2. API creates a Workspace CR via this package
+// 3. Kubernetes Operator sees the CR and creates Pod/Service/Ingress
+// 4. API polls the CR status to get the workspace URL
+//
+// =============================================================================
+
+package kubernetes
+
+import (
+	&quot;context&quot;
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;strings&quot;
+	&quot;time&quot;
+
+	&quot;go.uber.org/zap&quot;
+	metav1 &quot;k8s.io/apimachinery/pkg/apis/meta/v1&quot;
+	&quot;k8s.io/apimachinery/pkg/apis/meta/v1/unstructured&quot;
+
+	&quot;github.com/devopsee/api/pkg/logger&quot;
+)
+
+// =============================================================================
+// WORKSPACE MANAGER
+// =============================================================================
+
+// WorkspaceManager handles Workspace CR operations
+type WorkspaceManager struct {
+	client *Client
+}
+
+// NewWorkspaceManager creates a new WorkspaceManager
+func NewWorkspaceManager(client *Client) *WorkspaceManager {
+	return &amp;WorkspaceManager{
+		client: client,
+	}
+}
+
+// =============================================================================
+// CREATE WORKSPACE
+// =============================================================================
+
+// CreateWorkspaceParams defines parameters for creating a workspace
+type CreateWorkspaceParams struct {
+	// Name is the workspace name (will be sanitized for K8s)
+	Name string
+
+	// Template is the workspace type (nodejs, python, go, react)
+	Template string
+
+	// UserID is the owner&#x27;s ID
+	UserID string
+
+	// GitURL is the repository to clone (optional)
+	GitURL string
+
+	// GitBranch is the branch to checkout (optional, default: main)
+	GitBranch string
+
+	// CPU limit (e.g., &quot;500m&quot;)
+	CPU string
+
+	// Memory limit (e.g., &quot;1Gi&quot;)
+	Memory string
+
+	// Env is a list of environment variables
+	Env map[string]string
+}
+
+// CreateWorkspace creates a new Workspace custom resource
+func (m *WorkspaceManager) CreateWorkspace(ctx context.Context, params *CreateWorkspaceParams) (*Workspace, error) {
+	if m.client.IsMock() {
+		logger.Warn(&quot;Kubernetes client is mock - workspace will not be created in cluster&quot;)
+		return &amp;Workspace{
+			ObjectMeta: metav1.ObjectMeta{
+				Name:      sanitizeK8sName(params.Name),
+				Namespace: m.client.WorkspaceNamespace,
+			},
+			Spec: WorkspaceSpec{
+				Template: params.Template,
+				UserID:   params.UserID,
+			},
+			Status: WorkspaceStatus{
+				Phase:   WorkspacePhasePending,
+				Message: &quot;Mock workspace - Kubernetes not connected&quot;,
+			},
+		}, nil
+	}
+
+	// Sanitize name for Kubernetes (lowercase, no special chars)
+	k8sName := sanitizeK8sName(params.Name)
+
+	// Build environment variables
+	var envVars []WorkspaceEnvVar
+	for k, v := range params.Env {
+		envVars = append(envVars, WorkspaceEnvVar{Name: k, Value: v})
+	}
+
+	// Set defaults
+	if params.GitBranch == &quot;&quot; {
+		params.GitBranch = &quot;main&quot;
+	}
+	if params.CPU == &quot;&quot; {
+		params.CPU = &quot;500m&quot;
+	}
+	if params.Memory == &quot;&quot; {
+		params.Memory = &quot;1Gi&quot;
+	}
+
+	// Build the workspace object
+	workspace := &amp;Workspace{
+		TypeMeta: metav1.TypeMeta{
+			APIVersion: &quot;devopsee.io/v1alpha1&quot;,
+			Kind:       &quot;Workspace&quot;,
+		},
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      k8sName,
+			Namespace: m.client.WorkspaceNamespace,
+			Labels: map[string]string{
+				&quot;devopsee.io/user-id&quot;:    params.UserID,
+				&quot;devopsee.io/template&quot;:   params.Template,
+				&quot;devopsee.io/managed&quot;:    &quot;api&quot;,
+				&quot;app.kubernetes.io/name&quot;: &quot;workspace&quot;,
+			},
+		},
+		Spec: WorkspaceSpec{
+			Template:  params.Template,
+			UserID:    params.UserID,
+			GitURL:    params.GitURL,
+			GitBranch: params.GitBranch,
+			Resources: WorkspaceResourceSpec{
+				CPU:    params.CPU,
+				Memory: params.Memory,
+			},
+			Env: envVars,
+		},
+	}
+
+	// Convert to unstructured for dynamic client
+	unstructuredObj, err := workspaceToUnstructured(workspace)
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to convert workspace to unstructured: %w&quot;, err)
+	}
+
+	// Create the workspace in Kubernetes
+	result, err := m.client.Dynamic.Resource(WorkspaceGVR).
+		Namespace(m.client.WorkspaceNamespace).
+		Create(ctx, unstructuredObj, metav1.CreateOptions{})
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to create workspace in Kubernetes: %w&quot;, err)
+	}
+
+	// Convert result back to Workspace
+	createdWorkspace, err := unstructuredToWorkspace(result)
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to convert result to workspace: %w&quot;, err)
+	}
+
+	logger.Info(&quot;Workspace CR created in Kubernetes&quot;,
+		zap.String(&quot;name&quot;, createdWorkspace.Name),
+		zap.String(&quot;namespace&quot;, createdWorkspace.Namespace),
+		zap.String(&quot;template&quot;, createdWorkspace.Spec.Template))
+
+	return createdWorkspace, nil
+}
+
+// =============================================================================
+// GET WORKSPACE
+// =============================================================================
+
+// GetWorkspace retrieves a Workspace by name
+func (m *WorkspaceManager) GetWorkspace(ctx context.Context, name string) (*Workspace, error) {
+	if m.client.IsMock() {
+		return nil, fmt.Errorf(&quot;workspace not found (mock client)&quot;)
+	}
+
+	k8sName := sanitizeK8sName(name)
+
+	result, err := m.client.Dynamic.Resource(WorkspaceGVR).
+		Namespace(m.client.WorkspaceNamespace).
+		Get(ctx, k8sName, metav1.GetOptions{})
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to get workspace: %w&quot;, err)
+	}
+
+	return unstructuredToWorkspace(result)
+}
+
+// =============================================================================
+// DELETE WORKSPACE
+// =============================================================================
+
+// DeleteWorkspace deletes a Workspace CR
+func (m *WorkspaceManager) DeleteWorkspace(ctx context.Context, name string) error {
+	if m.client.IsMock() {
+		logger.Warn(&quot;Kubernetes client is mock - workspace will not be deleted in cluster&quot;)
+		return nil
+	}
+
+	k8sName := sanitizeK8sName(name)
+
+	err := m.client.Dynamic.Resource(WorkspaceGVR).
+		Namespace(m.client.WorkspaceNamespace).
+		Delete(ctx, k8sName, metav1.DeleteOptions{})
+	if err != nil {
+		return fmt.Errorf(&quot;failed to delete workspace: %w&quot;, err)
+	}
+
+	logger.Info(&quot;Workspace CR deleted from Kubernetes&quot;,
+		zap.String(&quot;name&quot;, k8sName))
+
+	return nil
+}
+
+// =============================================================================
+// LIST WORKSPACES
+// =============================================================================
+
+// ListWorkspacesByUser lists all workspaces for a specific user
+func (m *WorkspaceManager) ListWorkspacesByUser(ctx context.Context, userID string) ([]Workspace, error) {
+	if m.client.IsMock() {
+		return []Workspace{}, nil
+	}
+
+	// Use label selector to filter by user
+	labelSelector := fmt.Sprintf(&quot;devopsee.io/user-id=%s&quot;, userID)
+
+	result, err := m.client.Dynamic.Resource(WorkspaceGVR).
+		Namespace(m.client.WorkspaceNamespace).
+		List(ctx, metav1.ListOptions{
+			LabelSelector: labelSelector,
+		})
+	if err != nil {
+		return nil, fmt.Errorf(&quot;failed to list workspaces: %w&quot;, err)
+	}
+
+	var workspaces []Workspace
+	for _, item := range result.Items {
+		ws, err := unstructuredToWorkspace(&amp;item)
+		if err != nil {
+			logger.Warn(&quot;Failed to convert workspace&quot;, zap.Error(err))
+			continue
+		}
+		workspaces = append(workspaces, *ws)
+	}
+
+	return workspaces, nil
+}
+
+// =============================================================================
+// WAIT FOR WORKSPACE READY
+// =============================================================================
+
+// WaitForWorkspaceReady polls the workspace status until it&#x27;s Running or timeout
+func (m *WorkspaceManager) WaitForWorkspaceReady(ctx context.Context, name string, timeout time.Duration) (*Workspace, error) {
+	if m.client.IsMock() {
+		return &amp;Workspace{
+			Status: WorkspaceStatus{
+				Phase: WorkspacePhaseRunning,
+				URL:   &quot;http://mock-workspace.example.com&quot;,
+			},
+		}, nil
+	}
+
+	k8sName := sanitizeK8sName(name)
+	deadline := time.Now().Add(timeout)
+	pollInterval := 2 * time.Second
+
+	for time.Now().Before(deadline) {
+		workspace, err := m.GetWorkspace(ctx, k8sName)
+		if err != nil {
+			return nil, err
+		}
+
+		switch workspace.Status.Phase {
+		case WorkspacePhaseRunning:
+			return workspace, nil
+		case WorkspacePhaseFailed:
+			return workspace, fmt.Errorf(&quot;workspace failed: %s&quot;, workspace.Status.Message)
+		}
+
+		// Wait before next poll
+		select {
+		case &lt;-ctx.Done():
+			return nil, ctx.Err()
+		case &lt;-time.After(pollInterval):
+			// Continue polling
+		}
+	}
+
+	return nil, fmt.Errorf(&quot;timeout waiting for workspace to be ready&quot;)
+}
+
+// =============================================================================
+// HELPERS
+// =============================================================================
+
+// sanitizeK8sName converts a name to a valid Kubernetes resource name
+// K8s names must be lowercase, alphanumeric, and may contain &#x27;-&#x27;
+func sanitizeK8sName(name string) string {
+	// Convert to lowercase
+	result := strings.ToLower(name)
+
+	// Replace spaces and underscores with hyphens
+	result = strings.ReplaceAll(result, &quot; &quot;, &quot;-&quot;)
+	result = strings.ReplaceAll(result, &quot;_&quot;, &quot;-&quot;)
+
+	// Remove any characters that aren&#x27;t alphanumeric or hyphen
+	var sanitized []rune
+	for _, r := range result {
+		if (r &gt;= &#x27;a&#x27; &amp;&amp; r &lt;= &#x27;z&#x27;) || (r &gt;= &#x27;0&#x27; &amp;&amp; r &lt;= &#x27;9&#x27;) || r == &#x27;-&#x27; {
+			sanitized = append(sanitized, r)
+		}
+	}
+	result = string(sanitized)
+
+	// Remove leading/trailing hyphens
+	result = strings.Trim(result, &quot;-&quot;)
+
+	// Ensure it doesn&#x27;t start with a number
+	if len(result) &gt; 0 &amp;&amp; result[0] &gt;= &#x27;0&#x27; &amp;&amp; result[0] &lt;= &#x27;9&#x27; {
+		result = &quot;ws-&quot; + result
+	}
+
+	// Limit length to 63 characters (K8s limit)
+	if len(result) &gt; 63 {
+		result = result[:63]
+	}
+
+	// Ensure we have a valid name
+	if result == &quot;&quot; {
+		result = &quot;workspace&quot;
+	}
+
+	return result
+}
+
+// workspaceToUnstructured converts a Workspace to unstructured.Unstructured
+func workspaceToUnstructured(workspace *Workspace) (*unstructured.Unstructured, error) {
+	// Convert to JSON first
+	data, err := json.Marshal(workspace)
+	if err != nil {
+		return nil, err
+	}
+
+	// Then to map
+	var obj map[string]interface{}
+	if err := json.Unmarshal(data, &amp;obj); err != nil {
+		return nil, err
+	}
+
+	return &amp;unstructured.Unstructured{Object: obj}, nil
+}
+
+// unstructuredToWorkspace converts unstructured.Unstructured to Workspace
+func unstructuredToWorkspace(obj *unstructured.Unstructured) (*Workspace, error) {
+	// Convert to JSON first
+	data, err := json.Marshal(obj.Object)
+	if err != nil {
+		return nil, err
+	}
+
+	// Then to Workspace
+	var workspace Workspace
+	if err := json.Unmarshal(data, &amp;workspace); err != nil {
+		return nil, err
+	}
+
+	return &amp;workspace, nil
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8042-9e52-eaa7eab74264" class="toggle"><li><details open=""><summary>Update services/workspace.go to integrate K8s: <code>apps\api\internal\services\workspace.go</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-802b-9fd2-f9f0592a6172"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8076-9bdd-db31cfeb5e17" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: services
+// File: workspace.go
+// =============================================================================
+//
+// PURPOSE:
+// This service handles all workspace-related business logic:
+// 1. Workspace CRUD operations
+// 2. Workspace lifecycle management (start, stop, hibernate)
+// 3. Resource limit enforcement
+// 4. Integration with Kubernetes (via Workspace Manager)
+//
+// WHY IS THIS IMPORTANT?
+// - Centralizes workspace business logic
+// - Enforces plan limits (free users get X workspaces, pro gets Y)
+// - Manages workspace state transitions
+// - Prepares for Kubernetes integration
+//
+// =============================================================================
+
+package services
+
+import (
+	&quot;context&quot;
+	&quot;fmt&quot;
+	&quot;time&quot;
+
+	&quot;github.com/google/uuid&quot;
+	&quot;go.uber.org/zap&quot;
+
+	&quot;github.com/devopsee/api/internal/config&quot;
+	&quot;github.com/devopsee/api/internal/kubernetes&quot;
+	&quot;github.com/devopsee/api/internal/models&quot;
+	&quot;github.com/devopsee/api/internal/repository/postgres&quot;
+	apperrors &quot;github.com/devopsee/api/pkg/errors&quot;
+	&quot;github.com/devopsee/api/pkg/logger&quot;
+)
+
+// =============================================================================
+// WORKSPACE SERVICE INTERFACE
+// =============================================================================
+
+type WorkspaceService interface {
+	// Create creates a new workspace
+	Create(ctx context.Context, userID uuid.UUID, req *CreateWorkspaceRequest) (*models.Workspace, error)
+
+	// GetByID retrieves a workspace by ID (with ownership check)
+	GetByID(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error)
+
+	// List retrieves all workspaces for a user
+	List(ctx context.Context, userID uuid.UUID, page, pageSize int) (*WorkspaceListResponse, error)
+
+	// Update updates workspace settings
+	Update(ctx context.Context, userID, workspaceID uuid.UUID, req *UpdateWorkspaceRequest) (*models.Workspace, error)
+
+	// Delete soft-deletes a workspace
+	Delete(ctx context.Context, userID, workspaceID uuid.UUID) error
+
+	// Start starts a workspace (provisions Kubernetes resources)
+	Start(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error)
+
+	// Stop stops a workspace (releases compute, keeps storage)
+	Stop(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error)
+}
+
+// =============================================================================
+// REQUEST/RESPONSE TYPES
+// =============================================================================
+
+type CreateWorkspaceRequest struct {
+	Name         string `json:&quot;name&quot;`
+	Description  string `json:&quot;description&quot;`
+	Template     string `json:&quot;template&quot;`
+	SourceType   string `json:&quot;source_type&quot;`
+	SourceURL    string `json:&quot;source_url&quot;`
+	SourceBranch string `json:&quot;source_branch&quot;`
+}
+
+type UpdateWorkspaceRequest struct {
+	Name        string `json:&quot;name&quot;`
+	Description string `json:&quot;description&quot;`
+}
+
+type WorkspaceListResponse struct {
+	Workspaces []models.Workspace `json:&quot;workspaces&quot;`
+	Total      int                `json:&quot;total&quot;`
+	Page       int                `json:&quot;page&quot;`
+	PageSize   int                `json:&quot;page_size&quot;`
+	TotalPages int                `json:&quot;total_pages&quot;`
+}
+
+// =============================================================================
+// PLAN LIMITS
+// =============================================================================
+
+type PlanLimits struct {
+	MaxWorkspaces int
+	MaxCPU        string
+	MaxMemory     string
+	MaxStorage    string
+}
+
+var planLimits = map[string]PlanLimits{
+	&quot;free&quot;: {
+		MaxWorkspaces: 3,
+		MaxCPU:        &quot;500m&quot;,
+		MaxMemory:     &quot;512Mi&quot;,
+		MaxStorage:    &quot;2Gi&quot;,
+	},
+	&quot;pro&quot;: {
+		MaxWorkspaces: 10,
+		MaxCPU:        &quot;2000m&quot;,
+		MaxMemory:     &quot;4Gi&quot;,
+		MaxStorage:    &quot;20Gi&quot;,
+	},
+	&quot;team&quot;: {
+		MaxWorkspaces: 50,
+		MaxCPU:        &quot;4000m&quot;,
+		MaxMemory:     &quot;8Gi&quot;,
+		MaxStorage:    &quot;50Gi&quot;,
+	},
+	&quot;enterprise&quot;: {
+		MaxWorkspaces: -1, // Unlimited
+		MaxCPU:        &quot;8000m&quot;,
+		MaxMemory:     &quot;16Gi&quot;,
+		MaxStorage:    &quot;100Gi&quot;,
+	},
+}
+
+// =============================================================================
+// WORKSPACE SERVICE IMPLEMENTATION
+// =============================================================================
+
+type workspaceService struct {
+	cfg           *config.Config
+	workspaceRepo postgres.WorkspaceRepository
+	userRepo      postgres.UserRepository
+	k8sManager    *kubernetes.WorkspaceManager // Kubernetes workspace manager
+}
+
+// NewWorkspaceService creates a new workspace service
+func NewWorkspaceService(
+	cfg *config.Config,
+	workspaceRepo postgres.WorkspaceRepository,
+	userRepo postgres.UserRepository,
+	k8sManager *kubernetes.WorkspaceManager,
+) WorkspaceService {
+	return &amp;workspaceService{
+		cfg:           cfg,
+		workspaceRepo: workspaceRepo,
+		userRepo:      userRepo,
+		k8sManager:    k8sManager,
+	}
+}
+
+// =============================================================================
+// CREATE WORKSPACE
+// =============================================================================
+
+func (s *workspaceService) Create(ctx context.Context, userID uuid.UUID, req *CreateWorkspaceRequest) (*models.Workspace, error) {
+	// Get user to check plan limits
+	user, err := s.userRepo.FindByID(ctx, userID)
+	if err != nil {
+		return nil, apperrors.Internal(&quot;Failed to get user&quot;).WithError(err)
+	}
+
+	// Check workspace count limit
+	limits := s.getPlanLimits(user.Plan)
+	if limits.MaxWorkspaces &gt; 0 {
+		count, err := s.workspaceRepo.CountByUserID(ctx, userID)
+		if err != nil {
+			return nil, apperrors.Internal(&quot;Failed to count workspaces&quot;).WithError(err)
+		}
+		if count &gt;= limits.MaxWorkspaces {
+			return nil, apperrors.Forbidden(&quot;Workspace limit reached. Upgrade your plan to create more workspaces.&quot;)
+		}
+	}
+
+	// Validate template
+	if req.Template != &quot;&quot; &amp;&amp; !kubernetes.IsValidTemplate(req.Template) {
+		return nil, apperrors.BadRequest(fmt.Sprintf(&quot;Invalid template. Valid options: %v&quot;, kubernetes.ValidTemplates()))
+	}
+
+	// Create workspace with plan-appropriate limits
+	workspace := &amp;models.Workspace{
+		ID:           uuid.New(),
+		UserID:       userID,
+		Name:         req.Name,
+		Description:  req.Description,
+		Template:     req.Template,
+		SourceType:   req.SourceType,
+		SourceURL:    req.SourceURL,
+		SourceBranch: req.SourceBranch,
+		Status:       models.WorkspaceStatusCreating, // Start as creating
+		CPULimit:     limits.MaxCPU,
+		MemoryLimit:  limits.MaxMemory,
+		StorageLimit: limits.MaxStorage,
+	}
+
+	// Set defaults
+	if workspace.SourceBranch == &quot;&quot; {
+		workspace.SourceBranch = &quot;main&quot;
+	}
+	if workspace.Template == &quot;&quot; {
+		workspace.Template = &quot;nodejs&quot;
+	}
+
+	// Save to database first
+	if err := s.workspaceRepo.Create(ctx, workspace); err != nil {
+		return nil, err
+	}
+
+	// Create workspace in Kubernetes
+	if s.k8sManager != nil {
+		k8sWorkspace, err := s.k8sManager.CreateWorkspace(ctx, &amp;kubernetes.CreateWorkspaceParams{
+			Name:      workspace.ID.String()[:8] + &quot;-&quot; + workspace.Name, // Use short ID + name
+			Template:  workspace.Template,
+			UserID:    userID.String(),
+			GitURL:    workspace.SourceURL,
+			GitBranch: workspace.SourceBranch,
+			CPU:       workspace.CPULimit,
+			Memory:    workspace.MemoryLimit,
+		})
+		if err != nil {
+			// Log error but don&#x27;t fail - workspace is created in DB
+			logger.Error(&quot;Failed to create workspace in Kubernetes&quot;,
+				zap.String(&quot;workspace_id&quot;, workspace.ID.String()),
+				zap.Error(err))
+			// Update status to error
+			_ = s.workspaceRepo.UpdateStatus(ctx, workspace.ID, models.WorkspaceStatusError)
+			workspace.Status = models.WorkspaceStatusError
+		} else {
+			// Update workspace with K8s info
+			workspace.PodName = k8sWorkspace.Name
+			workspace.Status = models.WorkspaceStatusCreating
+
+			logger.Info(&quot;Workspace CR created in Kubernetes&quot;,
+				zap.String(&quot;workspace_id&quot;, workspace.ID.String()),
+				zap.String(&quot;k8s_name&quot;, k8sWorkspace.Name))
+		}
+	}
+
+	logger.Info(&quot;Workspace created&quot;,
+		zap.String(&quot;workspace_id&quot;, workspace.ID.String()),
+		zap.String(&quot;user_id&quot;, userID.String()),
+		zap.String(&quot;name&quot;, workspace.Name),
+		zap.String(&quot;template&quot;, workspace.Template),
+	)
+
+	return workspace, nil
+}
+
+// =============================================================================
+// GET WORKSPACE BY ID
+// =============================================================================
+
+func (s *workspaceService) GetByID(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error) {
+	workspace, err := s.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Update last accessed time (async, don&#x27;t block response)
+	go func() {
+		bgCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = s.workspaceRepo.UpdateLastAccessed(bgCtx, workspaceID)
+	}()
+
+	return workspace, nil
+}
+
+// =============================================================================
+// LIST WORKSPACES
+// =============================================================================
+
+func (s *workspaceService) List(ctx context.Context, userID uuid.UUID, page, pageSize int) (*WorkspaceListResponse, error) {
+	// Validate pagination
+	if page &lt; 1 {
+		page = 1
+	}
+	if pageSize &lt; 1 || pageSize &gt; 100 {
+		pageSize = 20
+	}
+
+	offset := (page - 1) * pageSize
+
+	// Get workspaces
+	workspaces, err := s.workspaceRepo.ListByUserID(ctx, userID, pageSize, offset)
+	if err != nil {
+		return nil, err
+	}
+
+	// Get total count
+	total, err := s.workspaceRepo.CountByUserID(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Calculate total pages
+	totalPages := total / pageSize
+	if total%pageSize &gt; 0 {
+		totalPages++
+	}
+
+	return &amp;WorkspaceListResponse{
+		Workspaces: workspaces,
+		Total:      total,
+		Page:       page,
+		PageSize:   pageSize,
+		TotalPages: totalPages,
+	}, nil
+}
+
+// =============================================================================
+// UPDATE WORKSPACE
+// =============================================================================
+
+func (s *workspaceService) Update(ctx context.Context, userID, workspaceID uuid.UUID, req *UpdateWorkspaceRequest) (*models.Workspace, error) {
+	// Get workspace (with ownership check)
+	workspace, err := s.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Update fields
+	if req.Name != &quot;&quot; {
+		workspace.Name = req.Name
+	}
+	if req.Description != &quot;&quot; {
+		workspace.Description = req.Description
+	}
+
+	// Save changes
+	if err := s.workspaceRepo.Update(ctx, workspace); err != nil {
+		return nil, err
+	}
+
+	logger.Info(&quot;Workspace updated&quot;,
+		zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+		zap.String(&quot;user_id&quot;, userID.String()),
+	)
+
+	return workspace, nil
+}
+
+// =============================================================================
+// DELETE WORKSPACE
+// =============================================================================
+
+func (s *workspaceService) Delete(ctx context.Context, userID, workspaceID uuid.UUID) error {
+	// Get workspace (with ownership check)
+	workspace, err := s.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
+	if err != nil {
+		return err
+	}
+
+	// Can&#x27;t delete a running workspace - must stop first
+	if workspace.Status == models.WorkspaceStatusRunning {
+		return apperrors.BadRequest(&quot;Cannot delete a running workspace. Stop it first.&quot;)
+	}
+
+	// Clean up Kubernetes resources if any exist
+	if s.k8sManager != nil &amp;&amp; workspace.PodName != &quot;&quot; {
+		if err := s.k8sManager.DeleteWorkspace(ctx, workspace.PodName); err != nil {
+			logger.Warn(&quot;Failed to delete workspace from Kubernetes&quot;,
+				zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+				zap.Error(err))
+			// Continue anyway - clean up DB record
+		}
+	}
+
+	// Soft delete in database
+	if err := s.workspaceRepo.Delete(ctx, workspaceID); err != nil {
+		return err
+	}
+
+	logger.Info(&quot;Workspace deleted&quot;,
+		zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+		zap.String(&quot;user_id&quot;, userID.String()),
+	)
+
+	return nil
+}
+
+// =============================================================================
+// START WORKSPACE
+// =============================================================================
+
+func (s *workspaceService) Start(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error) {
+	// Get workspace (with ownership check)
+	workspace, err := s.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Check if workspace can be started
+	if !workspace.CanStart() {
+		return nil, apperrors.BadRequest(&quot;Workspace cannot be started in its current state: &quot; + workspace.Status)
+	}
+
+	// Update status to &quot;creating&quot; (provisioning)
+	if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusCreating); err != nil {
+		return nil, err
+	}
+
+	// If we have a Kubernetes manager, poll for workspace status
+	if s.k8sManager != nil &amp;&amp; workspace.PodName != &quot;&quot; {
+		// Wait for workspace to be ready (with 60 second timeout)
+		k8sWorkspace, err := s.k8sManager.WaitForWorkspaceReady(ctx, workspace.PodName, 60*time.Second)
+		if err != nil {
+			logger.Error(&quot;Workspace failed to start&quot;,
+				zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+				zap.Error(err))
+			_ = s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusError)
+			return nil, apperrors.Internal(&quot;Workspace failed to start: &quot; + err.Error())
+		}
+
+		// Update with real Kubernetes info
+		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
+			k8sWorkspace.Status.PodName,
+			k8sWorkspace.Status.PodIP,
+			k8sWorkspace.Status.URL,
+		); err != nil {
+			return nil, err
+		}
+
+		// Update status to running
+		if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
+			return nil, err
+		}
+
+		logger.Info(&quot;Workspace started&quot;,
+			zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+			zap.String(&quot;user_id&quot;, userID.String()),
+			zap.String(&quot;ingress_url&quot;, k8sWorkspace.Status.URL),
+		)
+	} else {
+		// Fallback for when K8s manager is not available (dev mode)
+		ingressURL := &quot;http://ws-&quot; + workspace.ID.String()[:8] + &quot;.127.0.0.1.nip.io&quot;
+
+		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
+			&quot;workspace-&quot;+workspace.ID.String()[:8],
+			&quot;10.0.0.100&quot;,
+			ingressURL,
+		); err != nil {
+			return nil, err
+		}
+
+		if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
+			return nil, err
+		}
+
+		logger.Info(&quot;Workspace started (mock mode)&quot;,
+			zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+			zap.String(&quot;user_id&quot;, userID.String()),
+		)
+	}
+
+	// Fetch updated workspace
+	return s.workspaceRepo.FindByID(ctx, workspaceID)
+}
+
+// =============================================================================
+// STOP WORKSPACE
+// =============================================================================
+
+func (s *workspaceService) Stop(ctx context.Context, userID, workspaceID uuid.UUID) (*models.Workspace, error) {
+	// Get workspace (with ownership check)
+	workspace, err := s.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Check if workspace can be stopped
+	if !workspace.CanStop() {
+		return nil, apperrors.BadRequest(&quot;Workspace cannot be stopped in its current state: &quot; + workspace.Status)
+	}
+
+	// Delete workspace from Kubernetes (operator will clean up Pod/Service/Ingress)
+	if s.k8sManager != nil &amp;&amp; workspace.PodName != &quot;&quot; {
+		if err := s.k8sManager.DeleteWorkspace(ctx, workspace.PodName); err != nil {
+			logger.Warn(&quot;Failed to delete workspace from Kubernetes&quot;,
+				zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+				zap.Error(err))
+			// Continue anyway - workspace might already be deleted
+		}
+	}
+
+	// Update status to stopped
+	if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusStopped); err != nil {
+		return nil, err
+	}
+
+	// Clear Kubernetes info
+	if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID, &quot;&quot;, &quot;&quot;, &quot;&quot;); err != nil {
+		return nil, err
+	}
+
+	logger.Info(&quot;Workspace stopped&quot;,
+		zap.String(&quot;workspace_id&quot;, workspaceID.String()),
+		zap.String(&quot;user_id&quot;, userID.String()),
+	)
+
+	// Fetch updated workspace
+	return s.workspaceRepo.FindByID(ctx, workspaceID)
+}
+
+// =============================================================================
+// HELPER METHODS
+// =============================================================================
+
+func (s *workspaceService) getPlanLimits(plan string) PlanLimits {
+	if limits, ok := planLimits[plan]; ok {
+		return limits
+	}
+	return planLimits[&quot;free&quot;] // Default to free plan
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80af-8a92-cf02e87806d4" class="toggle"><li><details open=""><summary>Update router.go:<strong> </strong><code><strong>apps\api\internal\router\router.go</strong></code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-8021-a34b-ecfd3e9589ab"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8072-adb8-cf77064ba43c" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: router
+// File: router.go
+// =============================================================================
+//
+// PURPOSE:
+// This package provides CENTRALIZED route registration. Having all routes
+// in one place makes it easy to:
+// 1. See the entire API surface at a glance
+// 2. Apply consistent middleware to route groups
+// 3. Version the API (/api/v1, /api/v2)
+// 4. Document the API structure
+//
+// WHY IS THIS IMPORTANT?
+// - Single source of truth for all routes
+// - Easier to maintain as the API grows
+// - Clear separation between routing and handling
+// - Makes API documentation easier
+//
+// EXPRESS.JS EQUIVALENT:
+//   // routes/index.js
+//   const express = require(&#x27;express&#x27;);
+//   const router = express.Router();
+//
+//   router.use(&#x27;/auth&#x27;, authRoutes);
+//   router.use(&#x27;/users&#x27;, userRoutes);
+//   router.use(&#x27;/workspaces&#x27;, workspaceRoutes);
+//
+//   module.exports = router;
+//
+// =============================================================================
+
+package router
+
+import (
+	&quot;github.com/gofiber/fiber/v2&quot;
+
+	&quot;github.com/devopsee/api/internal/config&quot;
+	&quot;github.com/devopsee/api/internal/handlers&quot;
+	&quot;github.com/devopsee/api/internal/kubernetes&quot;
+	&quot;github.com/devopsee/api/internal/repository/postgres&quot;
+	&quot;github.com/devopsee/api/internal/repository/redis&quot;
+	&quot;github.com/devopsee/api/internal/services&quot;
+)
+
+// =============================================================================
+// ROUTER STRUCT
+// =============================================================================
+// Router holds all handlers and provides route registration.
+// This is where DEPENDENCY INJECTION happens - handlers receive their
+// dependencies (services, repositories) when created.
+// =============================================================================
+
+type Router struct {
+	app        *fiber.App
+	cfg        *config.Config
+	db         *postgres.DB
+	rdb        *redis.Client
+	k8sManager *kubernetes.WorkspaceManager
+
+	// Handlers
+	healthHandler    *handlers.HealthHandler
+	authHandler      *handlers.AuthHandler
+	workspaceHandler *handlers.WorkspaceHandler
+}
+
+// =============================================================================
+// CONSTRUCTOR
+// =============================================================================
+// New creates a new Router with all handlers initialized.
+// This receives database/redis/kubernetes connections to pass to handlers.
+// =============================================================================
+
+func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client, k8sManager *kubernetes.WorkspaceManager) *Router {
+	// -------------------------------------------------------------------------
+	// Initialize Repositories
+	// -------------------------------------------------------------------------
+	// Repositories handle database operations
+	userRepo := postgres.NewUserRepository(db)
+	workspaceRepo := postgres.NewWorkspaceRepository(db)
+
+	// -------------------------------------------------------------------------
+	// Initialize Services
+	// -------------------------------------------------------------------------
+	// Services contain business logic and use repositories
+	authService := services.NewAuthService(cfg, userRepo, rdb)
+	workspaceService := services.NewWorkspaceService(cfg, workspaceRepo, userRepo, k8sManager)
+
+	// -------------------------------------------------------------------------
+	// Initialize Handlers
+	// -------------------------------------------------------------------------
+	// Handlers handle HTTP requests and use services
+	return &amp;Router{
+		app:              app,
+		cfg:              cfg,
+		db:               db,
+		rdb:              rdb,
+		k8sManager:       k8sManager,
+		healthHandler:    handlers.NewHealthHandler(db, rdb),
+		authHandler:      handlers.NewAuthHandler(authService, cfg),
+		workspaceHandler: handlers.NewWorkspaceHandler(workspaceService, cfg),
+	}
+}
+
+// =============================================================================
+// ROUTE REGISTRATION
+// =============================================================================
+// RegisterRoutes sets up all API routes.
+// This is the SINGLE PLACE where all routes are defined.
+//
+// EXPRESS.JS EQUIVALENT:
+//   app.use(&#x27;/api/v1&#x27;, apiRouter);
+// =============================================================================
+
+func (r *Router) RegisterRoutes() {
+	// -------------------------------------------------------------------------
+	// HEALTH CHECK ROUTES (No prefix)
+	// -------------------------------------------------------------------------
+	// These are at root level for Kubernetes probes
+	r.healthHandler.RegisterRoutes(r.app)
+
+	// -------------------------------------------------------------------------
+	// API VERSION 1 ROUTES
+	// -------------------------------------------------------------------------
+	v1 := r.app.Group(&quot;/api/v1&quot;)
+
+	// Root endpoint
+	v1.Get(&quot;/&quot;, func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			&quot;success&quot;: true,
+			&quot;message&quot;: &quot;Welcome to DevOpsee API | This is just a static message&quot;,
+			&quot;version&quot;: &quot;1.0.0&quot;,
+		})
+	})
+
+	// AUTH ROUTES: /api/v1/auth/*
+	r.authHandler.RegisterRoutes(v1)
+
+	// WORKSPACE ROUTES: /api/v1/workspaces/*
+	r.workspaceHandler.RegisterRoutes(v1)
+}
+
+// =============================================================================
+// ROUTE GROUP HELPERS
+// =============================================================================
+// These methods organize routes by domain/feature.
+// =============================================================================
+
+// registerAuthRoutes sets up authentication routes
+// POST /api/v1/auth/register - Register new user
+// POST /api/v1/auth/login    - Login user
+// POST /api/v1/auth/logout   - Logout user
+// POST /api/v1/auth/refresh  - Refresh tokens
+// func (r *Router) registerAuthRoutes(v1 fiber.Router) {
+// 	auth := v1.Group(&quot;/auth&quot;)
+// 	auth.Post(&quot;/register&quot;, r.authHandler.Register)
+// 	auth.Post(&quot;/login&quot;, r.authHandler.Login)
+// 	auth.Post(&quot;/logout&quot;, r.authHandler.Logout)
+// 	auth.Post(&quot;/refresh&quot;, r.authHandler.RefreshToken)
+// }
+
+// registerUserRoutes sets up user management routes
+// GET    /api/v1/users/me      - Get current user
+// PATCH  /api/v1/users/me      - Update current user
+// DELETE /api/v1/users/me      - Delete current user
+// func (r *Router) registerUserRoutes(v1 fiber.Router) {
+// 	users := v1.Group(&quot;/users&quot;)
+// 	users.Use(r.authMiddleware) // All user routes require auth
+// 	users.Get(&quot;/me&quot;, r.userHandler.GetMe)
+// 	users.Patch(&quot;/me&quot;, r.userHandler.UpdateMe)
+// 	users.Delete(&quot;/me&quot;, r.userHandler.DeleteMe)
+// }
+
+// registerWorkspaceRoutes sets up workspace routes
+// GET    /api/v1/workspaces          - List user&#x27;s workspaces
+// POST   /api/v1/workspaces          - Create workspace
+// GET    /api/v1/workspaces/:id      - Get workspace
+// PATCH  /api/v1/workspaces/:id      - Update workspace
+// DELETE /api/v1/workspaces/:id      - Delete workspace
+// POST   /api/v1/workspaces/:id/start - Start workspace
+// POST   /api/v1/workspaces/:id/stop  - Stop workspace
+// func (r *Router) registerWorkspaceRoutes(v1 fiber.Router) {
+// 	workspaces := v1.Group(&quot;/workspaces&quot;)
+// 	workspaces.Use(r.authMiddleware) // All workspace routes require auth
+// 	workspaces.Get(&quot;/&quot;, r.workspaceHandler.List)
+// 	workspaces.Post(&quot;/&quot;, r.workspaceHandler.Create)
+// 	workspaces.Get(&quot;/:id&quot;, r.workspaceHandler.Get)
+// 	workspaces.Patch(&quot;/:id&quot;, r.workspaceHandler.Update)
+// 	workspaces.Delete(&quot;/:id&quot;, r.workspaceHandler.Delete)
+// 	workspaces.Post(&quot;/:id/start&quot;, r.workspaceHandler.Start)
+// 	workspaces.Post(&quot;/:id/stop&quot;, r.workspaceHandler.Stop)
+// }
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8017-8bbd-f8205c130b2b" class="toggle"><li><details open=""><summary>Initialize K8s client on startup <code>apps\api\cmd\server\main.go</code></summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-804b-8f97-cd83b1fac5e9"/></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-808b-93e5-fe17305cf876" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">// =============================================================================
+// Package: main
+// File: main.go
+// =============================================================================
+//
+// PURPOSE:
+// This is the ENTRY POINT of the application. When you run `go run cmd/server/main.go`,
+// this is where execution begins. It&#x27;s responsible for:
+// 1. Loading configuration
+// 2. Initializing all services (logger, database, cache, etc.)
+// 3. Setting up the HTTP server with middleware
+// 4. Registering routes
+// 5. Starting the server
+// 6. Handling graceful shutdown
+//
+// WHY IS THIS IMPORTANT?
+// - Single entry point makes the app easy to understand
+// - Proper initialization order prevents startup issues
+// - Graceful shutdown ensures no requests are dropped during deploys
+//
+// EXPRESS.JS EQUIVALENT:
+//   // app.js or server.js
+//   require(&#x27;dotenv&#x27;).config();
+//   const express = require(&#x27;express&#x27;);
+//   const app = express();
+//
+//   // Middleware
+//   app.use(cors());
+//   app.use(express.json());
+//
+//   // Routes
+//   app.use(&#x27;/api&#x27;, routes);
+//
+//   // Start server
+//   app.listen(PORT, () =&gt; console.log(`Server running on port ${PORT}`));
+//
+// =============================================================================
+
+package main
+
+import (
+	&quot;context&quot;
+	&quot;fmt&quot;
+	&quot;os&quot;
+	&quot;os/signal&quot;
+	&quot;syscall&quot;
+	&quot;time&quot;
+
+	&quot;github.com/gofiber/fiber/v2&quot;
+	&quot;github.com/gofiber/fiber/v2/middleware/cors&quot;
+	&quot;github.com/gofiber/fiber/v2/middleware/limiter&quot;
+	fiberlogger &quot;github.com/gofiber/fiber/v2/middleware/logger&quot;
+	&quot;github.com/gofiber/fiber/v2/middleware/recover&quot;
+	&quot;github.com/gofiber/fiber/v2/middleware/requestid&quot;
+	&quot;go.uber.org/zap&quot;
+
+	&quot;github.com/devopsee/api/internal/config&quot;
+	&quot;github.com/devopsee/api/internal/kubernetes&quot;
+	&quot;github.com/devopsee/api/internal/repository/postgres&quot;
+	&quot;github.com/devopsee/api/internal/repository/redis&quot;
+	&quot;github.com/devopsee/api/internal/router&quot;
+	&quot;github.com/devopsee/api/pkg/logger&quot;
+	&quot;github.com/devopsee/api/pkg/validator&quot;
+)
+
+// =============================================================================
+// MAIN FUNCTION
+// =============================================================================
+// The main function is the entry point. It orchestrates the entire startup
+// and shutdown sequence of the application.
+// =============================================================================
+
+func main() {
+	// =========================================================================
+	// STEP 1: LOAD CONFIGURATION
+	// =========================================================================
+	// Load settings from environment variables and .env file
+	//
+	// Express.js equivalent:
+	//   require(&#x27;dotenv&#x27;).config();
+	//   const config = {
+	//     port: process.env.PORT || 3000,
+	//     // ... more settings
+	//   };
+
+	cfg, err := config.Load()
+	if err != nil {
+		// Can&#x27;t use logger yet, so use fmt
+		fmt.Printf(&quot;Failed to load configuration: %v\n&quot;, err)
+		os.Exit(1)
+	}
+
+	// =========================================================================
+	// STEP 2: INITIALIZE LOGGER
+	// =========================================================================
+	// Set up structured logging before anything else
+	// This way, all subsequent operations can be logged
+	//
+	// Express.js equivalent:
+	//   const winston = require(&#x27;winston&#x27;);
+	//   const logger = winston.createLogger({ ... });
+
+	if err := logger.Init(cfg.Log.Level, cfg.Log.Format); err != nil {
+		fmt.Printf(&quot;Failed to initialize logger: %v\n&quot;, err)
+		os.Exit(1)
+	}
+	defer logger.Sync() // Flush logs on shutdown
+
+	logger.Info(&quot;Starting DevOpsee API&quot;,
+		zap.String(&quot;env&quot;, cfg.App.Env),
+		zap.Int(&quot;port&quot;, cfg.App.Port),
+	)
+
+	// =========================================================================
+	// STEP 3: INITIALIZE VALIDATOR
+	// =========================================================================
+	// Set up request validation
+
+	validator.Init()
+	logger.Debug(&quot;Validator initialized&quot;)
+
+	// =========================================================================
+	// STEP 4: INITIALIZE DATABASE CONNECTIONS
+	// =========================================================================
+	// Connect to PostgreSQL and Redis
+
+	// PostgreSQL
+	db, err := postgres.New(cfg)
+	if err != nil {
+		logger.Error(&quot;Failed to connect to PostgreSQL&quot;, zap.Error(err))
+		os.Exit(1)
+	}
+	defer db.Close()
+	logger.Info(&quot;Connected to PostgreSQL&quot;)
+
+	// Redis
+	rdb, err := redis.New(cfg)
+	if err != nil {
+		logger.Error(&quot;Failed to connect to Redis&quot;, zap.Error(err))
+		os.Exit(1)
+	}
+	defer rdb.Close()
+	logger.Info(&quot;Connected to Redis&quot;)
+
+	// =========================================================================
+	// STEP 4.5: INITIALIZE KUBERNETES CLIENT (Optional)
+	// =========================================================================
+	// Connect to Kubernetes cluster for workspace management
+	// If connection fails, the API will run in &quot;mock&quot; mode (no actual workspaces)
+
+	var k8sManager *kubernetes.WorkspaceManager
+	k8sClient, err := kubernetes.NewClient(kubernetes.DefaultOptions())
+	if err != nil {
+		logger.Warn(&quot;Failed to connect to Kubernetes - running in mock mode&quot;,
+			zap.Error(err))
+		// Create a mock manager so API still works
+		k8sManager = kubernetes.NewWorkspaceManager(kubernetes.NewMockClient())
+	} else {
+		k8sManager = kubernetes.NewWorkspaceManager(k8sClient)
+		logger.Info(&quot;Connected to Kubernetes cluster&quot;)
+	}
+
+	// =========================================================================
+	// STEP 5: CREATE FIBER APP
+	// =========================================================================
+	// Fiber is our HTTP framework (like Express for Go)
+	//
+	// Express.js equivalent:
+	//   const app = express();
+
+	app := fiber.New(fiber.Config{
+		// App name (shown in logs)
+		AppName: cfg.App.Name,
+
+		// Disable startup banner in production
+		DisableStartupMessage: cfg.IsProduction(),
+
+		// Error handler - centralized error handling
+		// Express.js equivalent: app.use((err, req, res, next) =&gt; { ... })
+		ErrorHandler: customErrorHandler,
+
+		// Body size limit (10MB)
+		// Express.js equivalent: express.json({ limit: &#x27;10mb&#x27; })
+		BodyLimit: 10 * 1024 * 1024,
+
+		// Read timeout
+		ReadTimeout: 10 * time.Second,
+
+		// Write timeout
+		WriteTimeout: 10 * time.Second,
+
+		// Idle timeout (keep-alive)
+		IdleTimeout: 120 * time.Second,
+	})
+
+	// =========================================================================
+	// STEP 6: REGISTER MIDDLEWARE
+	// =========================================================================
+	// Middleware runs on every request, in order
+	//
+	// Express.js equivalent:
+	//   app.use(cors());
+	//   app.use(express.json());
+	//   app.use(morgan(&#x27;dev&#x27;));
+
+	// Recovery middleware - catches panics and returns 500
+	// Express.js equivalent: No direct equivalent, but similar to try-catch
+	app.Use(recover.New(recover.Config{
+		EnableStackTrace: cfg.App.Debug,
+	}))
+
+	// Request ID middleware - adds unique ID to each request
+	// Useful for tracing requests through logs
+	app.Use(requestid.New())
+
+	// Logger middleware - logs each request
+	// Express.js equivalent: app.use(morgan(&#x27;combined&#x27;))
+	app.Use(fiberlogger.New(fiberlogger.Config{
+		Format:     &quot;${time} | ${status} | ${latency} | ${method} ${path}\n&quot;,
+		TimeFormat: &quot;2006-01-02 15:04:05&quot;,
+	}))
+
+	// CORS middleware - handle Cross-Origin requests
+	// Express.js equivalent: app.use(cors({ origin: [...] }))
+	app.Use(cors.New(cors.Config{
+		AllowOrigins:     joinOrigins(cfg.CORS.AllowedOrigins),
+		AllowMethods:     &quot;GET,POST,PUT,PATCH,DELETE,OPTIONS&quot;,
+		AllowHeaders:     &quot;Origin,Content-Type,Accept,Authorization&quot;,
+		AllowCredentials: true,
+		MaxAge:           86400, // 24 hours
+	}))
+
+	// Rate limiting middleware - prevent abuse
+	// Express.js equivalent: app.use(rateLimit({ windowMs: 60000, max: 100 }))
+	app.Use(limiter.New(limiter.Config{
+		Max:        cfg.RateLimit.Requests,
+		Expiration: cfg.RateLimit.Window,
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return c.IP() // Rate limit by IP address
+		},
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				&quot;success&quot;: false,
+				&quot;error&quot;: fiber.Map{
+					&quot;code&quot;:    &quot;RATE_LIMITED&quot;,
+					&quot;message&quot;: &quot;Too many requests. Please try again later.&quot;,
+				},
+			})
+		},
+	}))
+
+	// =========================================================================
+	// STEP 7: REGISTER ROUTES
+	// =========================================================================
+	// All routes are registered through the centralized router package.
+	// This keeps all route definitions in one place for easy maintenance.
+	//
+	// Express.js equivalent:
+	//   const router = require(&#x27;./routes&#x27;);
+	//   app.use(router);
+
+	r := router.New(app, cfg, db, rdb, k8sManager)
+	r.RegisterRoutes()
+
+	// =========================================================================
+	// STEP 8: 404 HANDLER
+	// =========================================================================
+	// Handle requests to unknown routes
+	//
+	// Express.js equivalent:
+	//   app.use((req, res) =&gt; {
+	//     res.status(404).json({ error: &#x27;Not found&#x27; });
+	//   });
+
+	app.Use(func(c *fiber.Ctx) error {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{
+			&quot;success&quot;: false,
+			&quot;error&quot;: fiber.Map{
+				&quot;code&quot;:    &quot;NOT_FOUND&quot;,
+				&quot;message&quot;: &quot;The requested resource was not found&quot;,
+			},
+		})
+	})
+
+	// =========================================================================
+	// STEP 9: START SERVER WITH GRACEFUL SHUTDOWN
+	// =========================================================================
+	// Start the server in a goroutine, then listen for shutdown signals.
+	// Graceful shutdown ensures in-flight requests complete before stopping.
+	//
+	// Express.js equivalent:
+	//   const server = app.listen(PORT);
+	//   process.on(&#x27;SIGTERM&#x27;, () =&gt; {
+	//     server.close(() =&gt; {
+	//       console.log(&#x27;Server closed&#x27;);
+	//     });
+	//   });
+
+	// Channel to receive shutdown signals
+	shutdown := make(chan os.Signal, 1)
+	signal.Notify(shutdown, os.Interrupt, syscall.SIGTERM)
+
+	// Start server in a goroutine
+	go func() {
+		addr := fmt.Sprintf(&quot;:%d&quot;, cfg.App.Port)
+		logger.Info(&quot;Server listening&quot;, zap.String(&quot;address&quot;, addr))
+
+		if err := app.Listen(addr); err != nil {
+			logger.Error(&quot;Server error&quot;, zap.Error(err))
+		}
+	}()
+
+	// Wait for shutdown signal
+	&lt;-shutdown
+	logger.Info(&quot;Shutting down server...&quot;)
+
+	// Create a context with timeout for graceful shutdown
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	// Shutdown the server
+	if err := app.ShutdownWithContext(ctx); err != nil {
+		logger.Error(&quot;Error during shutdown&quot;, zap.Error(err))
+	}
+
+	logger.Info(&quot;Server stopped gracefully&quot;)
+}
+
+// =============================================================================
+// HELPER FUNCTIONS
+// =============================================================================
+
+// customErrorHandler handles all errors in a consistent way
+// Express.js equivalent: app.use((err, req, res, next) =&gt; { ... })
+func customErrorHandler(c *fiber.Ctx, err error) error {
+	// Default to 500 Internal Server Error
+	code := fiber.StatusInternalServerError
+	message := &quot;Internal Server Error&quot;
+
+	// Check if it&#x27;s a Fiber error (has status code)
+	if e, ok := err.(*fiber.Error); ok {
+		code = e.Code
+		message = e.Message
+	}
+
+	// Log the error
+	logger.Error(&quot;Request error&quot;,
+		zap.Int(&quot;status&quot;, code),
+		zap.String(&quot;error&quot;, err.Error()),
+		zap.String(&quot;path&quot;, c.Path()),
+		zap.String(&quot;method&quot;, c.Method()),
+	)
+
+	// Return JSON error response
+	return c.Status(code).JSON(fiber.Map{
+		&quot;success&quot;: false,
+		&quot;error&quot;: fiber.Map{
+			&quot;code&quot;:    &quot;ERROR&quot;,
+			&quot;message&quot;: message,
+		},
+	})
+}
+
+// joinOrigins converts a slice of origins to a comma-separated string
+func joinOrigins(origins []string) string {
+	if len(origins) == 0 {
+		return &quot;*&quot;
+	}
+	result := &quot;&quot;
+	for i, origin := range origins {
+		if i &gt; 0 {
+			result += &quot;,&quot;
+		}
+		result += origin
+	}
+	return result
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-803b-adc0-fb7ffd185a16" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80f2-be03-cb9664763792" class="">Note: the code files were put here - after everything has started working properly.</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80b2-b741-ee65f6026abb" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8036-a2aa-f6eab08ea357" class="">My Steps:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-809d-966c-c4a83ea704cb" class="bulleted-list"><li style="list-style-type:disc">Downloading all the go dependencies</li></ul></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8098-8ec4-c6d5c34abe19" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">cd &quot;C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE\apps\api&quot;
+go mod tidy</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80c4-a5fa-e6b0b9f0d51d" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-808b-a5f8-e6fe853c9e8d" class="bulleted-list"><li style="list-style-type:disc"><strong>Start the API server</strong></li></ul></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80a8-98e9-f247f240f544" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">go run cmd/server/main.go</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8059-a5f5-fc3b82ce7822" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8073-9d67-e31f4941a690" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8006-b409-c4ff1e68046c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8061-a53f-f57543dcc246" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8017-b816-c04622c2a642" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-808d-acb6-cedcdbdbf06f" class="">Me:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8056-bce3-f5616953d917" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">I see red color in this file : 
+@apps/api/internal/services/workspace.go
+
+
+in the terminal
+
+@powershell (104-109) 
+
+ </code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8009-975c-c4e891ce8022" class="toggle"><li><details open=""><summary>Reply</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-806e-8346-d9d0395dad8c"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-802d-b078-c8c9de074277" class="">Fixed! The model uses <code>WorkspaceStatusError</code> instead of <code>WorkspaceStatusFailed</code>.</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d8-9a76-d49f96aec14a" class="">Now try running the API again:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80be-b8cf-ce641415a515" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all">go run cmd/server/main.go</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8074-9159-f678aff37c6a" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-804c-9ca0-ddb23b4a7706" class="bulleted-list"><li style="list-style-type:disc">AI Steps → Fixed things in some files </li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80b1-986f-f2bcbfcc2e72" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80f3-b735-cea7ba72eeb1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-804c-b354-fe229a494a7f" class="">My Steps:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-802a-80bf-c3cc2160a1e5" class="bulleted-list"><li style="list-style-type:disc">Ran the server again</li></ul></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8035-8180-ffd20866fd6a" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">go run cmd/server/main.go</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8009-8bf3-c096b66af98c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8000-a32f-df76838c2c73" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80de-8377-fed016db861d" class="">Me:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8001-8bb0-c5de03a48ecc" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">@go (109-141) 
+
+I logged in &amp; tried the api
+
+http://localhost:8081/api/v1/workspaces
+
+with payload {&quot;name&quot;:&quot;my-node-app&quot;,&quot;template&quot;:&quot;node&quot;}
+
+
+Ouput:
+{
+    &quot;success&quot;: false,
+    &quot;error&quot;: {
+        &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+        &quot;message&quot;: &quot;Validation failed&quot;,
+        &quot;details&quot;: {
+            &quot;source_type&quot;: &quot;source_type is required&quot;,
+            &quot;template&quot;: &quot;template must be one of: nodejs python go rust java&quot;
+        }
+    }
+}</code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8081-a3e4-e15c8390729d" class="toggle"><li><details open=""><summary>AI Thinking</summary><div style="display:contents" dir="auto"><p id="358af25c-f698-8096-a6a5-e660a2be243e" class="">The user is getting a validation error when creating a workspace. There are two issues:</p></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80e2-b813-d4ff1a409815" class="numbered-list" start="1"><li><code>template</code> must be <code>nodejs</code> not <code>node</code> - the validation expects &quot;nodejs&quot; but user sent &quot;node&quot;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80a4-a496-e57d6d0db9da" class="numbered-list" start="2"><li><code>source_type</code> is required - the user didn&#x27;t provide it</li></ol></div><div style="display:contents" dir="auto"><p id="358af25c-f698-807d-aec2-eb510ffb9690" class="">Let me check the handler to see the validation rules:</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-80b9-849f-d01e4655cf35" class="toggle"><li><details open=""><summary>Reply</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-804e-9c82-ce6a069a81bc"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80e6-9a0a-f8de471e7fc8" class="">The API has validation rules. You need to:</p></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-805f-83be-d252cbcd9e13" class="numbered-list" start="1"><li>Use <code>nodejs</code> instead of <code>node</code> (the valid templates are: <code>nodejs</code>, <code>python</code>, <code>go</code>, <code>rust</code>, <code>java</code>)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80ad-a4a4-ed4b7cbee630" class="numbered-list" start="2"><li>Include <code>source_type</code> (required field - use <code>template</code> for a blank workspace)</li></ol></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8067-9108-cf247c374410" class="">Try this payload instead:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" integrity="sha512-QXFMVAusM85vUYDaNgcYeU3rzSlc+bTV4JvkfJhjxSHlQEo+ig53BtnGkvFTiNJh8D+wv6uWAQ2vJaVmxe8d3w==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="358af25c-f698-8050-acb2-d364cee3ae11" class="code code-wrap"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+	&quot;name&quot;: &quot;my-node-app&quot;,
+	&quot;template&quot;: &quot;nodejs&quot;,
+	&quot;source_type&quot;: &quot;template&quot;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d8-990c-c58688bf0825" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8014-87ed-f9142c5b2174" class="">Or for a React workspace:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80cd-8c72-de27618cca42" class="code code-wrap"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+	&quot;name&quot;: &quot;my-react-app&quot;,
+	&quot;template&quot;: &quot;react&quot;,
+	&quot;source_type&quot;: &quot;template&quot;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80b6-897a-e6eb7950a8f7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80bd-ac11-dd7bd4b47271" class=""><strong>Note:</strong> The validation in the handler doesn&#x27;t include <code>react</code> yet. Let me check and fix that:</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8008-9029-d4bbb69ae164" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-808d-83b5-c7591663838e" class="">Fixed! Now restart the API server and try again with this payload:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80d8-bf0c-db152f197ef9" class="code code-wrap"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;name&quot;: &quot;my-node-app&quot;,
+  &quot;template&quot;: &quot;nodejs&quot;,
+  &quot;source_type&quot;: &quot;template&quot;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80d0-a1f3-f9d33e8a5543" class=""><strong>Valid templates:</strong> <code>nodejs</code>, <code>python</code>, <code>go</code>, <code>rust</code>, <code>java</code>, <code>react</code></p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80fb-aab1-d0d32f82fc1e" class=""><strong>Valid source_type:</strong> <code>template</code> (blank workspace) or <code>github</code> (clone a repo)</p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="358af25c-f698-804c-a91d-e10040ac845e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8038-b01e-dcfd74097749" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8095-954f-fc73b3cf7b02" class="">My Steps:</p></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8035-b838-f9f6bf3228a8" class="bulleted-list"><li style="list-style-type:disc">Tested in Postman with this payload</li></ul></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8042-b173-f2cc445b405a" class="code code-wrap"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+    &quot;name&quot;: &quot;second-temp&quot;,
+    &quot;description&quot;: &quot;My awesome project&quot;,
+    &quot;template&quot;: &quot;nodejs&quot;,
+    &quot;source_type&quot;: &quot;template&quot;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-805e-a1a9-da3645458628" class="">
+</p></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8076-bdb0-ddacbc9c40d2" class="">Me:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80aa-a8c8-de621d45f5c7" class="code code-wrap"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">OK got this toutpu
+
+{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Workspace created successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: &quot;be7f674f-d31c-4ad9-a088-392b0719fa14&quot;,
+        &quot;name&quot;: &quot;my-node-app&quot;,
+        &quot;template&quot;: &quot;nodejs&quot;,
+        &quot;status&quot;: &quot;creating&quot;,
+        &quot;source_type&quot;: &quot;template&quot;,
+        &quot;source_branch&quot;: &quot;main&quot;,
+        &quot;cpu_limit&quot;: &quot;500m&quot;,
+        &quot;memory_limit&quot;: &quot;512Mi&quot;,
+        &quot;storage_limit&quot;: &quot;2Gi&quot;,
+        &quot;created_at&quot;: &quot;2026-01-29T00:28:24.0959642+05:30&quot;
+    }
+}
+
+
+
+In ther terminal:
+@go (140-151) </code></pre></div><div style="display:contents" dir="auto"><ul id="358af25c-f698-8071-9c3c-c0cd3dfebaa3" class="toggle"><li><details open=""><summary>Reply</summary><div style="display:contents" dir="auto"><hr id="358af25c-f698-80b6-a3d8-d0e1a8a80dc0"/></div><div style="display:contents" dir="auto"><p id="358af25c-f698-80cb-8ec7-c5fec27a4b00" class="">🎉 <strong>It worked!</strong> The API successfully:</p></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-8060-a23c-e5a21809167c" class="numbered-list" start="1"><li>✅ Created workspace in <strong>PostgreSQL</strong> database</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="358af25c-f698-80da-9f6b-ce0ca85b4d08" class="numbered-list" start="2"><li>✅ Created Workspace CR in <strong>Kubernetes</strong> (<code>be7f674f-my-node-app</code>)</li></ol></div><div style="display:contents" dir="auto"><p id="358af25c-f698-803f-ab3f-f5e633d1daef" class="">Now let&#x27;s verify Kubernetes created the Pod, Service, and Ingress. Run these commands:</p></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-80b4-bd1e-df06d92570f1" class="code code-wrap"><code class="language-powershell" style="white-space:pre-wrap;word-break:break-all"># Check the Workspace CR
+kubectl get ws -n devopsee-workspaces
+
+# Check if Pod is running
+kubectl get pods -n devopsee-workspaces
+
+# Check the Ingress URL
+kubectl get ingress -n devopsee-workspaces</code></pre></div><div style="display:contents" dir="auto"><p id="358af25c-f698-8078-9cf0-e7e376d2e9c8" class="">If everything is working, you should be able to access the workspace at:<br/><strong><a href="http://ws-be7f674f-my-node-app.127.0.0.1.nip.io/">http://ws-be7f674f-my-node-app.127.0.0.1.nip.io</a></strong></p></div><div style="display:contents" dir="auto"><hr id="358af25c-f698-8074-ad62-dfdae0057c21"/></div><div style="display:contents" dir="auto"><h3 id="358af25c-f698-808c-a101-f8abb91d8957" class="">🎯 What Just Happened (End-to-End Flow):</h3></div><div style="display:contents" dir="auto"><pre id="358af25c-f698-8019-8a5b-fdc413184ff1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">┌─────────────┐      ┌──────────────┐      ┌────────────────────┐
+│   Postman   │ ───► │   Go API     │ ───► │   PostgreSQL       │
+│   Request   │      │  (Fiber)     │      │   (workspace DB)   │
+└─────────────┘      └──────┬───────┘      └────────────────────┘
+                            │
+                            ▼
+                   ┌────────────────┐
+                   │  Kubernetes    │
+                   │  (Create CR)   │
+                   └───────┬────────┘
+                           │
+                           ▼
+              ┌────────────────────────┐
+              │   Workspace Operator   │
+              │   (Watches CRs)        │
+              └───────────┬────────────┘
+                          │
+          ┌───────────────┼───────────────┐
+          ▼               ▼               ▼
+    ┌──────────┐   ┌───────────┐   ┌──────────┐
+    │   Pod    │   │  Service  │   │  Ingress │
+    │(code-srv)│   │  (port)   │   │  (URL)   │
+    └──────────┘   └───────────┘   └──────────┘</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="359af25c-f698-8062-b0cb-c8907e5a422d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="359af25c-f698-809f-9aff-f2b43e210ee8" class="">
+</p></div><div style="display:contents" dir="auto"><h4 id="359af25c-f698-8037-9d06-db872f896cfd" class="">Pushing to Github on a New Branch - ( Cloud-v3 )</h4></div><div style="display:contents" dir="auto"><hr id="359af25c-f698-80f4-b1ca-e2564693bae7"/></div><div style="display:contents" dir="auto"><p id="359af25c-f698-8092-ad49-f87b478d1ef6" class="">
+</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="359af25c-f698-8015-abdc-c111665c6a51" class="code code-wrap"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">PS C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE&gt; git checkout -b cloud-v3
+Switched to a new branch &#x27;cloud-v3&#x27;
+PS C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE&gt; git add .
+warning: in the working copy of &#x27;apps/api/cmd/server/main.go&#x27;, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of &#x27;apps/api/go.mod&#x27;, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of &#x27;apps/api/go.sum&#x27;, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of &#x27;apps/api/internal/handlers/workspace.go&#x27;, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of &#x27;apps/api/internal/router/router.go&#x27;, LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of &#x27;apps/api/internal/services/workspace.go&#x27;, LF will be replaced by CRLF the next time Git touches it
+PS C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE&gt; git commit -m &quot;feat: Added K8 connection to go api, Now on creating a new workspace from api - a new Custom Resource is created &amp; all its Pods, Ingress, Service is also created in Kubernetes&quot;
+[cloud-v3 2eead3e] feat: Added K8 connection to go api, Now on creating a new workspace from api - a new Custom Resource is created &amp; all its Pods, Ingress, Service is also created in Kubernetes
+ 10 files changed, 1059 insertions(+), 76 deletions(-)
+ create mode 100644 apps/api/internal/kubernetes/client.go
+ create mode 100644 apps/api/internal/kubernetes/types.go
+ create mode 100644 apps/api/internal/kubernetes/workspace.go
+PS C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE&gt; git push -u origin cloud-v3
+Enumerating objects: 36, done.
+Counting objects: 100% (36/36), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (18/18), done.
+Writing objects: 100% (21/21), 23.03 KiB | 3.84 MiB/s, done.
+Total 21 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), completed with 6 local objects.
+remote: 
+remote: Create a pull request for &#x27;cloud-v3&#x27; on GitHub by visiting:
+remote:      https://github.com/Prajwalraj2/Cloud-IDE/pull/new/cloud-v3
+remote:
+To https://github.com/Prajwalraj2/Cloud-IDE.git
+ * [new branch]      cloud-v3 -&gt; cloud-v3
+branch &#x27;cloud-v3&#x27; set up to track &#x27;origin/cloud-v3&#x27;.
+PS C:\Users\PrajwalRaj\Desktop\DevOpsee Proje\Cloud IDE&gt; </code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
