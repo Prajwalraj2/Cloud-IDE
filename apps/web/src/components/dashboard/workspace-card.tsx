@@ -198,14 +198,10 @@ export function WorkspaceCard({ workspace }: WorkspaceCardProps) {
         <div className="flex gap-2">
           {canOpen ? (
             <Button asChild className="flex-1" size="sm">
-              <a
-                href={workspace.ingress_url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href={`/workspace/${workspace.id}`}>
                 <ExternalLink className="mr-2 h-4 w-4" />
                 Open IDE
-              </a>
+              </Link>
             </Button>
           ) : canStart ? (
             <Button

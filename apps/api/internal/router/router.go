@@ -34,13 +34,17 @@ package router
 
 import (
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/websocket/v2"
+	"github.com/google/uuid"
 
 	"github.com/devopsee/api/internal/config"
 	"github.com/devopsee/api/internal/handlers"
 	"github.com/devopsee/api/internal/kubernetes"
+	"github.com/devopsee/api/internal/middleware"
 	"github.com/devopsee/api/internal/repository/postgres"
 	"github.com/devopsee/api/internal/repository/redis"
 	"github.com/devopsee/api/internal/services"
+	ws "github.com/devopsee/api/internal/websocket"
 )
 
 // =============================================================================
@@ -62,6 +66,8 @@ type Router struct {
 	healthHandler    *handlers.HealthHandler
 	authHandler      *handlers.AuthHandler
 	workspaceHandler *handlers.WorkspaceHandler
+	fileHandler      *handlers.FileHandler
+	terminalHandler  *ws.TerminalHandler
 }
 
 // =============================================================================
@@ -85,6 +91,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client,
 	// Services contain business logic and use repositories
 	authService := services.NewAuthService(cfg, userRepo, rdb)
 	workspaceService := services.NewWorkspaceService(cfg, workspaceRepo, userRepo, k8sManager)
+	fileService := services.NewFileService(workspaceRepo)
 
 	// -------------------------------------------------------------------------
 	// Initialize Handlers
@@ -99,6 +106,8 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client,
 		healthHandler:    handlers.NewHealthHandler(db, rdb),
 		authHandler:      handlers.NewAuthHandler(authService, cfg),
 		workspaceHandler: handlers.NewWorkspaceHandler(workspaceService, cfg),
+		fileHandler:      handlers.NewFileHandler(fileService, cfg),
+		terminalHandler:  ws.NewTerminalHandler(workspaceRepo),
 	}
 }
 
@@ -138,6 +147,83 @@ func (r *Router) RegisterRoutes() {
 
 	// WORKSPACE ROUTES: /api/v1/workspaces/*
 	r.workspaceHandler.RegisterRoutes(v1)
+
+	// FILE ROUTES: /api/v1/workspaces/:id/files/*
+	r.fileHandler.RegisterRoutes(v1)
+
+	// -------------------------------------------------------------------------
+	// WEBSOCKET ROUTES
+	// -------------------------------------------------------------------------
+	r.registerWebSocketRoutes()
+}
+
+// =============================================================================
+// WEBSOCKET ROUTES
+// =============================================================================
+// registerWebSocketRoutes sets up WebSocket routes for terminal and other
+// real-time features.
+//
+// ENDPOINT: /ws/terminal/:workspaceId
+// - Establishes WebSocket connection for terminal PTY session
+// - Requires JWT authentication via query parameter
+// =============================================================================
+
+func (r *Router) registerWebSocketRoutes() {
+	// WebSocket group
+	wsGroup := r.app.Group("/ws")
+
+	// Terminal WebSocket endpoint
+	// Usage: ws://localhost:8081/ws/terminal/{workspaceId}?token={jwt}
+	wsGroup.Use("/terminal/:workspaceId", func(c *fiber.Ctx) error {
+		// Check if this is a WebSocket upgrade request
+		if websocket.IsWebSocketUpgrade(c) {
+			// Authenticate via query parameter token
+			token := c.Query("token")
+			if token == "" {
+				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+					"success": false,
+					"error": fiber.Map{
+						"code":    "UNAUTHORIZED",
+						"message": "Token is required",
+					},
+				})
+			}
+
+			// Validate token and get user ID
+			userID, err := middleware.ValidateTokenAndGetUserID(token, r.cfg.JWT.Secret)
+			if err != nil {
+				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+					"success": false,
+					"error": fiber.Map{
+						"code":    "UNAUTHORIZED",
+						"message": "Invalid token",
+					},
+				})
+			}
+
+			// Parse workspace ID
+			workspaceID, err := uuid.Parse(c.Params("workspaceId"))
+			if err != nil {
+				return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+					"success": false,
+					"error": fiber.Map{
+						"code":    "BAD_REQUEST",
+						"message": "Invalid workspace ID",
+					},
+				})
+			}
+
+			// Store in locals for handler
+			c.Locals("userID", userID)
+			c.Locals("workspaceID", workspaceID)
+
+			return c.Next()
+		}
+		return fiber.ErrUpgradeRequired
+	})
+
+	// WebSocket handler
+	wsGroup.Get("/terminal/:workspaceId", websocket.New(r.terminalHandler.HandleTerminal))
 }
 
 // =============================================================================

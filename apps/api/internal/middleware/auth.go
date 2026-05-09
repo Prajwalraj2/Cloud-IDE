@@ -232,6 +232,44 @@ func OptionalAuth(config AuthConfig) fiber.Handler {
 }
 
 // =============================================================================
+// TOKEN VALIDATION HELPER
+// =============================================================================
+// ValidateTokenAndGetUserID validates a JWT token string and returns the user ID.
+// Useful for WebSocket authentication where token is passed as query parameter.
+//
+// Usage:
+//
+//	userID, err := middleware.ValidateTokenAndGetUserID(token, jwtSecret)
+//	if err != nil {
+//	    // Invalid token
+//	}
+// =============================================================================
+
+func ValidateTokenAndGetUserID(tokenString, jwtSecret string) (uuid.UUID, error) {
+	claims := &Claims{}
+	token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
+		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+			return nil, fiber.NewError(fiber.StatusUnauthorized, "Invalid signing method")
+		}
+		return []byte(jwtSecret), nil
+	})
+
+	if err != nil {
+		return uuid.Nil, err
+	}
+
+	if !token.Valid {
+		return uuid.Nil, fiber.NewError(fiber.StatusUnauthorized, "Token is not valid")
+	}
+
+	if claims.ExpiresAt != nil && claims.ExpiresAt.Time.Before(time.Now()) {
+		return uuid.Nil, fiber.NewError(fiber.StatusUnauthorized, "Token has expired")
+	}
+
+	return claims.UserID, nil
+}
+
+// =============================================================================
 // ROLE-BASED AUTHORIZATION
 // =============================================================================
 // RequireRole checks if the authenticated user has the required role.

@@ -429,37 +429,44 @@ func (s *workspaceService) Start(ctx context.Context, userID, workspaceID uuid.U
 		return nil, err
 	}
 
-	// If we have a Kubernetes manager, poll for workspace status
-	if s.k8sManager != nil && workspace.PodName != "" {
-		// Wait for workspace to be ready (with 60 second timeout)
-		k8sWorkspace, err := s.k8sManager.WaitForWorkspaceReady(ctx, workspace.PodName, 60*time.Second)
+	// If we have a Kubernetes manager, create/recreate the workspace
+	if s.k8sManager != nil {
+		// Generate workspace name for K8s
+		k8sName := workspace.ID.String()[:8] + "-" + workspace.Name
+
+		// Create workspace in Kubernetes (this is idempotent - will create if not exists)
+		k8sWorkspace, err := s.k8sManager.CreateWorkspace(ctx, &kubernetes.CreateWorkspaceParams{
+			Name:      k8sName,
+			Template:  workspace.Template,
+			UserID:    userID.String(),
+			GitURL:    workspace.SourceURL,
+			GitBranch: workspace.SourceBranch,
+			CPU:       workspace.CPULimit,
+			Memory:    workspace.MemoryLimit,
+		})
 		if err != nil {
-			logger.Error("Workspace failed to start",
+			logger.Error("Failed to create workspace in Kubernetes",
 				zap.String("workspace_id", workspaceID.String()),
 				zap.Error(err))
 			_ = s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusError)
-			return nil, apperrors.Internal("Workspace failed to start: " + err.Error())
+			return nil, apperrors.Internal("Failed to create workspace: " + err.Error())
 		}
 
-		// Update with real Kubernetes info
-		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID,
-			k8sWorkspace.Status.PodName,
-			k8sWorkspace.Status.PodIP,
-			k8sWorkspace.Status.URL,
-		); err != nil {
-			return nil, err
+		// Save the pod name immediately
+		if err := s.workspaceRepo.UpdateKubernetesInfo(ctx, workspaceID, k8sWorkspace.Name, "", ""); err != nil {
+			logger.Error("Failed to save K8s info to database",
+				zap.String("workspace_id", workspaceID.String()),
+				zap.Error(err))
 		}
+		workspace.PodName = k8sWorkspace.Name
 
-		// Update status to running
-		if err := s.workspaceRepo.UpdateStatus(ctx, workspaceID, models.WorkspaceStatusRunning); err != nil {
-			return nil, err
-		}
-
-		logger.Info("Workspace started",
+		logger.Info("Workspace CR created in Kubernetes, waiting for ready state",
 			zap.String("workspace_id", workspaceID.String()),
-			zap.String("user_id", userID.String()),
-			zap.String("ingress_url", k8sWorkspace.Status.URL),
-		)
+			zap.String("k8s_name", k8sWorkspace.Name))
+
+		// Note: We return immediately here and let the polling mechanism update the status
+		// This prevents the API from blocking for 60+ seconds
+		// The frontend will poll and the syncWorkspaceStatusFromK8s will update when ready
 	} else {
 		// Fallback for when K8s manager is not available (dev mode)
 		ingressURL := "http://ws-" + workspace.ID.String()[:8] + ".127.0.0.1.nip.io"

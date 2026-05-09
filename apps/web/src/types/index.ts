@@ -130,3 +130,70 @@ export interface WorkspaceListResponse {
   page_size: number;
   total_pages: number;
 }
+
+// -----------------------------------------------------------------------------
+// File System Types (for Custom IDE)
+// -----------------------------------------------------------------------------
+
+export interface FileInfo {
+  name: string;
+  path: string;
+  is_directory: boolean;
+  size: number;
+  mod_time?: string;
+  permissions?: string;
+}
+
+export interface FileContent {
+  path: string;
+  content: string;
+  encoding: string;
+  size: number;
+}
+
+export interface FileListResponse {
+  path: string;
+  files: FileInfo[];
+}
+
+// -----------------------------------------------------------------------------
+// Terminal Types (for Custom IDE)
+// -----------------------------------------------------------------------------
+
+export type TerminalMessageType = "input" | "output" | "resize" | "ping" | "pong" | "error" | "close";
+
+export interface TerminalMessage {
+  type: TerminalMessageType;
+  data?: TerminalInputData | TerminalOutputData | TerminalResizeData | TerminalErrorData;
+}
+
+export interface TerminalInputData {
+  data: string;
+}
+
+export interface TerminalOutputData {
+  data: string;
+}
+
+export interface TerminalResizeData {
+  cols: number;
+  rows: number;
+}
+
+export interface TerminalErrorData {
+  code: string;
+  message: string;
+}
+
+// -----------------------------------------------------------------------------
+// Editor Types (for Custom IDE)
+// -----------------------------------------------------------------------------
+
+export interface OpenFile {
+  id: string;
+  path: string;
+  name: string;
+  content: string;
+  language: string;
+  isDirty: boolean;
+}
