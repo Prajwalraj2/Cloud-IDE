@@ -10,6 +10,7 @@
 // - Terminal panel
 // =============================================================================
 
+import { useState } from "react";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -17,9 +18,9 @@ import {
 } from "@/components/ui/resizable";
 import { IDEHeader } from "./header/ide-header";
 import { StatusBar } from "./statusbar/status-bar";
-import { FilePlaceholder } from "./sidebar/file-placeholder";
-import { EditorPlaceholder } from "./editor/editor-placeholder";
-import { TerminalPlaceholder } from "./terminal/terminal-placeholder";
+import { FileExplorer } from "./sidebar/file-explorer";
+import { CodeEditor } from "./editor/code-editor";
+import { Terminal } from "./terminal/terminal";
 import { PreviewPlaceholder } from "./preview/preview-placeholder";
 import type { Workspace } from "@/types";
 
@@ -28,6 +29,14 @@ interface IDELayoutProps {
 }
 
 export function IDELayout({ workspace }: IDELayoutProps) {
+  const [selectedFile, setSelectedFile] = useState<string | undefined>();
+  const [selectedFileName, setSelectedFileName] = useState<string | undefined>();
+
+  const handleFileSelect = (path: string, fileName: string) => {
+    setSelectedFile(path);
+    setSelectedFileName(fileName);
+  };
+
   return (
     <div className="h-screen w-screen flex flex-col bg-[#1e1e1e] overflow-hidden">
       {/* Header */}
@@ -39,7 +48,11 @@ export function IDELayout({ workspace }: IDELayoutProps) {
           {/* Sidebar - File Tree */}
           <ResizablePanel defaultSize={20}>
             <div className="h-full bg-[#252526]">
-              <FilePlaceholder workspaceId={workspace.id} />
+              <FileExplorer
+                workspaceId={workspace.id}
+                onFileSelect={handleFileSelect}
+                selectedFile={selectedFile}
+              />
             </div>
           </ResizablePanel>
 
@@ -53,7 +66,11 @@ export function IDELayout({ workspace }: IDELayoutProps) {
                 <ResizablePanelGroup orientation="horizontal">
                   {/* Editor Area */}
                   <ResizablePanel defaultSize={60}>
-                    <EditorPlaceholder />
+                    <CodeEditor
+                      workspaceId={workspace.id}
+                      selectedFile={selectedFile}
+                      selectedFileName={selectedFileName}
+                    />
                   </ResizablePanel>
 
                   <ResizableHandle className="w-1" />
@@ -69,7 +86,7 @@ export function IDELayout({ workspace }: IDELayoutProps) {
 
               {/* Terminal Panel */}
               <ResizablePanel defaultSize={30}>
-                <TerminalPlaceholder workspaceId={workspace.id} />
+                <Terminal workspaceId={workspace.id} />
               </ResizablePanel>
             </ResizablePanelGroup>
           </ResizablePanel>

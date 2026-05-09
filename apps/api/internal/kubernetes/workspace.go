@@ -47,6 +47,14 @@ func NewWorkspaceManager(client *Client) *WorkspaceManager {
 	}
 }
 
+// Client returns the underlying Kubernetes REST client for pod streaming (exec, etc.).
+func (m *WorkspaceManager) Client() *Client {
+	if m == nil {
+		return nil
+	}
+	return m.client
+}
+
 // =============================================================================
 // CREATE WORKSPACE
 // =============================================================================

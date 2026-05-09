@@ -79,7 +79,7 @@ func (h *FileHandler) RegisterRoutes(r fiber.Router) {
 // @Summary List directory contents
 // @Tags Files
 // @Param id path string true "Workspace ID"
-// @Param path query string false "Directory path (default: /home/coder/project)"
+// @Param path query string false "Directory path (default: /home/coder/workspace)"
 // @Success 200 {object} response.Response{data=[]services.FileInfo}
 // @Router /workspaces/{id}/files [get]
 func (h *FileHandler) ListDirectory(c *fiber.Ctx) error {
@@ -95,8 +95,8 @@ func (h *FileHandler) ListDirectory(c *fiber.Ctx) error {
 		return response.BadRequest(c, "Invalid workspace ID")
 	}
 
-	// Get path from query (default to project root)
-	path := c.Query("path", "/home/coder/project")
+	// Get path from query (default to workspace root)
+	path := c.Query("path", "/home/coder/workspace")
 
 	// List directory
 	files, err := h.fileService.ListDirectory(c.Context(), userID, workspaceID, path)

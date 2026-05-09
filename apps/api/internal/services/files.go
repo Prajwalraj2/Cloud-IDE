@@ -464,9 +464,9 @@ func (s *fileService) sanitizePath(path string) string {
 		path = "/" + path
 	}
 
-	// Default to project directory if just root
+	// Default to workspace directory if just root
 	if path == "/" {
-		path = "/home/coder/project"
+		path = "/home/coder/workspace"
 	}
 
 	// If path is already within /home/coder, use it as-is
@@ -474,8 +474,8 @@ func (s *fileService) sanitizePath(path string) string {
 		return path
 	}
 
-	// Otherwise, prepend the project directory
-	return "/home/coder/project" + path
+	// Otherwise, prepend the workspace directory
+	return "/home/coder/workspace" + path
 }
 
 // execInPod executes a command inside the workspace pod

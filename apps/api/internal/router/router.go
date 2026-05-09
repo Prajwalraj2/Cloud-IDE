@@ -107,7 +107,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client,
 		authHandler:      handlers.NewAuthHandler(authService, cfg),
 		workspaceHandler: handlers.NewWorkspaceHandler(workspaceService, cfg),
 		fileHandler:      handlers.NewFileHandler(fileService, cfg),
-		terminalHandler:  ws.NewTerminalHandler(workspaceRepo),
+		terminalHandler:  ws.NewTerminalHandler(workspaceRepo, k8sManager.Client()),
 	}
 }
 
