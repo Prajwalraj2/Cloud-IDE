@@ -4,10 +4,37 @@
 // Functions to interact with the backend File System API
 // =============================================================================
 
+
+/**
+ * This file defines an API client for the file system API.
+ * 
+ * The purpose of the file system API client is to interact with the backend file system API.
+ * 
+ * - It imports `getAuthToken` from the `@/lib/auth` file to get the authentication token.
+ * - It defines an interface `FileInfo` to define the file information.
+ * - It defines an interface `FileContent` to define the file content.
+ * - It defines an interface `FileTreeNode` to define the file tree node.
+ * - It defines a function `fetchWithAuth` to fetch the data with the authentication token.
+ * - It defines a function `listFiles` to list the files in a workspace.
+ * - It defines a function `readFile` to read the content of a file.
+ * - It defines a function `writeFile` to write the content of a file.
+ * - It defines a function `createDirectory` to create a directory in a workspace.
+ * - It defines a function `deleteFile` to delete a file in a workspace.
+ * - It defines a function `moveFile` to move a file in a workspace.
+ * - It defines a function `getFileIcon` to get the icon of a file.
+ * - It defines a function `sortFiles` to sort the files in a workspace.
+ */
+
 import { getAuthToken } from "@/lib/auth";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081/api/v1";
 
+
+// =============================================================================
+// FILE INFO INTERFACE
+// =============================================================================
+// This interface defines the file information.
+// =============================================================================
 export interface FileInfo {
   name: string;
   path: string;
@@ -17,6 +44,11 @@ export interface FileInfo {
   permissions: string;
 }
 
+// =============================================================================
+// FILE CONTENT INTERFACE
+// =============================================================================
+// This interface defines the file content.
+// =============================================================================
 export interface FileContent {
   path: string;
   content: string;
@@ -24,18 +56,33 @@ export interface FileContent {
   size: number;
 }
 
+// =============================================================================
+// FILE TREE NODE INTERFACE
+// =============================================================================
+// This interface defines the file tree node.
+// =============================================================================
 export interface FileTreeNode extends FileInfo {
   children?: FileTreeNode[];
   isExpanded?: boolean;
   isLoading?: boolean;
 }
 
+// =============================================================================
+// FETCH WITH AUTH FUNCTION
+// =============================================================================
+// This function fetches the data with the authentication token.
+// =============================================================================
+// This is a helper function to fetch the data with the authentication token. -> 
+// It is used by all the other functions in this file to make the request to the API with the authentication token.
 async function fetchWithAuth(url: string, options: RequestInit = {}) {
+  // Get the authentication token from the local storage.
   const token = getAuthToken();
+  // If the token is not found, throw an error.
   if (!token) {
     throw new Error("Not authenticated");
   }
 
+  // Make the request to the API with the authentication token.
   const response = await fetch(url, {
     ...options,
     headers: {
@@ -45,8 +92,11 @@ async function fetchWithAuth(url: string, options: RequestInit = {}) {
     },
   });
 
+  // Parse the response data.
   const data = await response.json();
 
+
+  // If the response is not ok, throw an error.
   if (!response.ok) {
     throw new Error(data.error?.message || "API request failed");
   }
@@ -54,18 +104,33 @@ async function fetchWithAuth(url: string, options: RequestInit = {}) {
   return data.data;
 }
 
+
+// =============================================================================
+// LIST FILES FUNCTION
+// =============================================================================
+// This function lists the files in a workspace.
+// =============================================================================
 export async function listFiles(
   workspaceId: string,
   path: string = "/home/coder/workspace"
 ): Promise<FileInfo[]> {
+  // Encode the path.
   const encodedPath = encodeURIComponent(path);
+  // Make the request to the API with the encoded path.
   const result = await fetchWithAuth(
     `${API_URL}/workspaces/${workspaceId}/files?path=${encodedPath}`
   );
-  // API returns { path: "...", files: [...] }
+  // Return the files.
   return result?.files || [];
 }
 
+
+
+// =============================================================================
+// READ FILE FUNCTION
+// =============================================================================
+// This function reads the content of a file.
+// =============================================================================
 export async function readFile(
   workspaceId: string,
   path: string
@@ -76,6 +141,12 @@ export async function readFile(
   );
 }
 
+
+// =============================================================================
+// WRITE FILE FUNCTION
+// =============================================================================
+// This function writes the content of a file.
+// =============================================================================
 export async function writeFile(
   workspaceId: string,
   path: string,
@@ -91,6 +162,12 @@ export async function writeFile(
   );
 }
 
+
+// =============================================================================
+// CREATE DIRECTORY FUNCTION
+// =============================================================================
+// This function creates a directory in a workspace.
+// =============================================================================
 export async function createDirectory(
   workspaceId: string,
   path: string
@@ -101,6 +178,12 @@ export async function createDirectory(
   });
 }
 
+
+// =============================================================================
+// DELETE FILE FUNCTION
+// =============================================================================
+// This function deletes a file in a workspace.
+// =============================================================================
 export async function deleteFile(
   workspaceId: string,
   path: string
@@ -114,6 +197,12 @@ export async function deleteFile(
   );
 }
 
+
+// =============================================================================
+// MOVE FILE FUNCTION
+// =============================================================================
+// This function moves a file in a workspace.
+// =============================================================================
 export async function moveFile(
   workspaceId: string,
   sourcePath: string,

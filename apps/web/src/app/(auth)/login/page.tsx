@@ -15,8 +15,12 @@ import { loginSchema, type LoginFormData } from "@/lib/validations";
 import { useLogin } from "@/hooks/use-auth";
 
 export default function LoginPage() {
+
+  // Use the useLogin hook to login the user.
   const { mutate: login, isPending } = useLogin();
 
+
+  // Use the useForm hook to handle the form state and validation.
   const {
     register,
     handleSubmit,
@@ -29,12 +33,16 @@ export default function LoginPage() {
     },
   });
 
+  // This function is called when the form is submitted.
   const onSubmit = (data: LoginFormData) => {
+    // Call the login mutation with the form data.
     login(data);
   };
 
   return (
     <div className="space-y-6">
+
+      {/* Welcom Title and description */}
       <div className="space-y-2 text-center">
         <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
         <p className="text-sm text-muted-foreground">
@@ -42,7 +50,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      {/* OAuth Buttons */}
+      {/* OAuth Buttons - Continue with GitHub and Google */}
       <div className="grid gap-3">
         <Button variant="outline" className="w-full" disabled>
           <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -73,6 +81,7 @@ export default function LoginPage() {
         </Button>
       </div>
 
+      {/* Or continue with email */}
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
           <span className="w-full border-t" />
@@ -136,6 +145,9 @@ export default function LoginPage() {
         </Button>
       </form>
 
+
+
+      {/* Sign up link */}
       <p className="text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
         <Link href="/signup" className="text-blue-600 hover:underline">

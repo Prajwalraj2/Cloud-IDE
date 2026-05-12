@@ -95,6 +95,7 @@ type RedisConfig struct {
 	Port     int    // Redis port
 	Password string // Redis password (empty if none)
 	DB       int    // Redis database number (0-15)
+	TLS      bool   // Enable TLS/SSL (required for Upstash, etc.)
 }
 
 // Addr returns the Redis address in host:port format
@@ -212,6 +213,7 @@ func Load() (*Config, error) {
 			Port:     viper.GetInt("REDIS_PORT"),
 			Password: viper.GetString("REDIS_PASSWORD"),
 			DB:       viper.GetInt("REDIS_DB"),
+			TLS:      viper.GetBool("REDIS_TLS"),
 		},
 		JWT: JWTConfig{
 			Secret:             viper.GetString("JWT_SECRET"),
@@ -265,6 +267,7 @@ func setDefaults() {
 	viper.SetDefault("REDIS_PORT", 6379)
 	viper.SetDefault("REDIS_PASSWORD", "")
 	viper.SetDefault("REDIS_DB", 0)
+	viper.SetDefault("REDIS_TLS", false)
 
 	// JWT defaults
 	viper.SetDefault("JWT_SECRET", "change-me-in-production")

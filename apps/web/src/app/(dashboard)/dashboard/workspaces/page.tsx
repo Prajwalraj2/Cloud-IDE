@@ -36,11 +36,16 @@ export default function WorkspacesPage() {
             Manage your development environments
           </p>
         </div>
+
+        {/* New Workspace button */}
         <CreateWorkspaceDialog />
       </div>
 
-      {/* Filters */}
+      {/* Search and Filters - Search input, Grid and List view buttons */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+
+        {/* Search input */}
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -50,6 +55,8 @@ export default function WorkspacesPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+
+        {/* Grid and List view buttons */}
         <div className="flex items-center gap-2">
           <Button
             variant={viewMode === "grid" ? "secondary" : "ghost"}
@@ -68,7 +75,7 @@ export default function WorkspacesPage() {
         </div>
       </div>
 
-      {/* Workspaces Grid/List */}
+      {/* Workspaces Grid/List - Loading skeleton, Workspaces cards, No workspaces found section */}
       {isLoading ? (
         <div
           className={
@@ -105,6 +112,7 @@ export default function WorkspacesPage() {
           ))}
         </div>
       ) : (
+        // No workspaces Found 
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Folder className="h-16 w-16 text-muted-foreground mb-4" />
@@ -121,7 +129,7 @@ export default function WorkspacesPage() {
         </Card>
       )}
 
-      {/* Stats */}
+      {/* Stats - Showing 10 of 100 workspaces */}
       {data && data.total > 0 && (
         <p className="text-sm text-muted-foreground text-center">
           Showing {filteredWorkspaces?.length || 0} of {data.total} workspace

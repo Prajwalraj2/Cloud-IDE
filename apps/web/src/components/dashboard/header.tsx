@@ -36,6 +36,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b bg-background px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+      
+      
       {/* Mobile menu button */}
       <Button
         variant="ghost"
@@ -50,8 +52,10 @@ export function Header() {
       {/* Separator */}
       <div className="h-6 w-px bg-border lg:hidden" />
 
-      {/* Search */}
+      
       <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
+
+        {/* Search */}
         <div className="relative flex flex-1 items-center max-w-md">
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
           <Input
@@ -63,6 +67,7 @@ export function Header() {
 
         {/* Right side */}
         <div className="flex items-center gap-x-4 lg:gap-x-6">
+          
           {/* Notifications */}
           <Button variant="ghost" size="icon" className="relative">
             <Bell className="h-5 w-5" />

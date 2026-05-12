@@ -29,6 +29,7 @@ package redis
 
 import (
 	"context"
+	"crypto/tls"
 	"fmt"
 	"time"
 
@@ -60,8 +61,8 @@ type Client struct {
 // =============================================================================
 
 func New(cfg *config.Config) (*Client, error) {
-	// Create Redis client
-	rdb := redis.NewClient(&redis.Options{
+	// Build Redis options
+	opts := &redis.Options{
 		Addr:     fmt.Sprintf("%s:%d", cfg.Redis.Host, cfg.Redis.Port),
 		Password: cfg.Redis.Password,
 		DB:       cfg.Redis.DB,
@@ -75,7 +76,18 @@ func New(cfg *config.Config) (*Client, error) {
 		DialTimeout:  5 * time.Second,
 		ReadTimeout:  3 * time.Second,
 		WriteTimeout: 3 * time.Second,
-	})
+	}
+
+	// Enable TLS if configured (required for Upstash, Redis Cloud, etc.)
+	if cfg.Redis.TLS {
+		opts.TLSConfig = &tls.Config{
+			MinVersion: tls.VersionTLS12,
+		}
+		logger.Debug("Redis TLS enabled")
+	}
+
+	// Create Redis client
+	rdb := redis.NewClient(opts)
 
 	// Test the connection
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -89,6 +101,7 @@ func New(cfg *config.Config) (*Client, error) {
 		zap.String("host", cfg.Redis.Host),
 		zap.Int("port", cfg.Redis.Port),
 		zap.Int("db", cfg.Redis.DB),
+		zap.Bool("tls", cfg.Redis.TLS),
 	)
 
 	return &Client{client: rdb}, nil

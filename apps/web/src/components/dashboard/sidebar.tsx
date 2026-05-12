@@ -55,6 +55,8 @@ export function Sidebar() {
 
   return (
     <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r bg-background">
+      
+      
       {/* Logo */}
       <div className="flex h-16 shrink-0 items-center px-6 border-b">
         <Link href="/dashboard" className="flex items-center gap-2">
@@ -65,6 +67,8 @@ export function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex flex-1 flex-col px-4 py-4">
+
+        {/* Primary Navigation - Dashboard, Workspaces, Settings */}
         <ul className="flex flex-1 flex-col gap-1">
           {navigation.map((item) => {
             const isActive =
@@ -89,8 +93,12 @@ export function Sidebar() {
           })}
         </ul>
 
+
+        {/* Separator */}
+
         <Separator className="my-4" />
 
+        {/* Secondary Navigation - Help & Support  and  Sign out*/}
         <ul className="space-y-1">
           {secondaryNavigation.map((item) => (
             <li key={item.name}>
@@ -113,7 +121,11 @@ export function Sidebar() {
               Sign out
             </Button>
           </li>
+        
+        
         </ul>
+      
+      
       </nav>
     </aside>
   );

@@ -15,13 +15,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardPage() {
   const { user } = useAuthStore();
+
+  // Use the useWorkspaces hook to get the workspaces.
   const { data, isLoading } = useWorkspaces(1, 5);
 
+  // Get the first name of the user.
   const firstName = user?.name?.split(" ")[0] || "there";
 
   return (
     <div className="space-y-8">
-      {/* Welcome Section */}
+      
+      
+      {/* Welcome Header - Welcome back, {firstName}! and { + New Workspace button} */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
@@ -39,8 +44,10 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      {/* Stats Cards */}
+      {/* Stats Cards - Total Workspaces, Running Workspaces, Your Plan */}
       <div className="grid gap-4 md:grid-cols-3">
+
+        {/* Total Workspaces */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -62,6 +69,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
+        {/* Running Workspaces */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Running</CardTitle>
@@ -80,6 +88,8 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
+              
+        {/* Your Plan */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Your Plan</CardTitle>
@@ -96,12 +106,18 @@ export default function DashboardPage() {
             </p>
           </CardContent>
         </Card>
+
+
       </div>
 
       {/* Recent Workspaces */}
       <div>
+
+        {/* Recent Workspaces Header - Recent Workspaces and View all workspaces button */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold">Recent Workspaces</h2>
+
+          {/* View all workspaces button */}
           <Link href="/dashboard/workspaces">
             <Button variant="ghost" size="sm">
               View all
@@ -109,6 +125,11 @@ export default function DashboardPage() {
           </Link>
         </div>
 
+        
+        {/* Recent Workspaces - Loading skeleton, Recent workspaces cards, No workspaces yet section */}
+
+
+        {/* Loading skeleton */}
         {isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((i) => (
@@ -121,13 +142,14 @@ export default function DashboardPage() {
               </Card>
             ))}
           </div>
-        ) : data?.workspaces && data.workspaces.length > 0 ? (
+        ) : /* Recent workspaces cards */ data?.workspaces && data.workspaces.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {data.workspaces.slice(0, 6).map((workspace) => (
               <WorkspaceCard key={workspace.id} workspace={workspace} />
             ))}
           </div>
         ) : (
+          // No workspac yet section
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-12">
               <Folder className="h-12 w-12 text-muted-foreground mb-4" />

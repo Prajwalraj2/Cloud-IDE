@@ -22,7 +22,7 @@ export function StatusBar({ workspace }: StatusBarProps) {
 
   return (
     <footer className="h-6 bg-[#007acc] flex items-center justify-between px-3 text-white text-xs">
-      {/* Left Section */}
+      {/* Left Section - Connection status and template */}
       <div className="flex items-center gap-4">
         <span className="flex items-center gap-1">
           {isConnected ? (

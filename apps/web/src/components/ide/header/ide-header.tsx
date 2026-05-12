@@ -44,8 +44,12 @@ export function IDEHeader({ workspace }: IDEHeaderProps) {
 
   return (
     <header className="h-12 bg-[#323233] border-b border-[#3c3c3c] flex items-center justify-between px-4">
-      {/* Left Section */}
+
+
+      {/* Left Section - Back button and workspace name */}
       <div className="flex items-center gap-3">
+
+        {/* Back button */}
         <Button
           variant="ghost"
           size="sm"
@@ -58,12 +62,17 @@ export function IDEHeader({ workspace }: IDEHeaderProps) {
 
         <div className="h-4 w-px bg-[#3c3c3c]" />
 
+        {/* Workspace name and template icon */}
         <div className="flex items-center gap-2">
+
+          {/* Template icon */}
           <span className="text-lg">
             {workspace.template === "nodejs" ? "🟢" : 
              workspace.template === "python" ? "🐍" :
              workspace.template === "react" ? "⚛️" : "📁"}
           </span>
+
+          {/* Workspace name */}
           <span className="text-white font-medium">{workspace.name}</span>
           <span className="text-gray-500 text-sm capitalize">
             ({workspace.template})
@@ -71,7 +80,9 @@ export function IDEHeader({ workspace }: IDEHeaderProps) {
         </div>
       </div>
 
-      {/* Center Section - Actions */}
+
+
+      {/* Center Section - Status badge  - Running badge or Loading badge */}
       <div className="flex items-center gap-2">
         {workspace.status === "running" ? (
           <Button
@@ -96,7 +107,7 @@ export function IDEHeader({ workspace }: IDEHeaderProps) {
         )}
       </div>
 
-      {/* Right Section */}
+      {/* Right Section - Open in new tab button and dropdown menu */}
       <div className="flex items-center gap-2">
         <Button
           variant="ghost"

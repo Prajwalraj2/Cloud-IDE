@@ -28,6 +28,22 @@ interface IDELayoutProps {
   workspace: Workspace;
 }
 
+// workspace data that is passed to the IDE layout.
+//   {
+//     "id": "25f25706-abcf-49e0-b455-bbada58bcc7a",
+//     "name": "My Python Dev Env",
+//     "template": "python",
+//     "status": "running",
+//     "source_type": "template",
+//     "source_branch": "main",
+//     "ingress_url": "http://ws-ws-25f25706-my-python-dev-env.127.0.0.1.nip.io",
+//     "cpu_limit": "500m",
+//     "memory_limit": "512Mi",
+//     "storage_limit": "2Gi",
+//     "created_at": "2026-05-12T10:22:07.784944Z",
+//     "last_accessed_at": "2026-05-12T11:07:59.113581Z"
+// }
+
 export function IDELayout({ workspace }: IDELayoutProps) {
   const [selectedFile, setSelectedFile] = useState<string | undefined>();
   const [selectedFileName, setSelectedFileName] = useState<string | undefined>();
@@ -44,8 +60,11 @@ export function IDELayout({ workspace }: IDELayoutProps) {
 
       {/* Main IDE Area */}
       <div className="flex-1 overflow-hidden">
+
+        {/* Resizable Panel Group - Horizontal layout - Sidebar, Editor, Preview, Terminal */}
         <ResizablePanelGroup orientation="horizontal">
-          {/* Sidebar - File Tree */}
+
+          {/* Sidebar Panel - File Tree */}
           <ResizablePanel defaultSize={20}>
             <div className="h-full bg-[#252526]">
               <FileExplorer
@@ -56,11 +75,18 @@ export function IDELayout({ workspace }: IDELayoutProps) {
             </div>
           </ResizablePanel>
 
+
+          {/* Resizable Handle - Vertical divider */}
           <ResizableHandle className="w-1" />
 
-          {/* Editor + Preview + Terminal */}
+
+
+          {/* Editor + Preview + Terminal - Editor area, Preview pane, Terminal panel */}
           <ResizablePanel defaultSize={80}>
+            
             <ResizablePanelGroup orientation="vertical">
+            
+            
               {/* Editor + Preview (horizontal) */}
               <ResizablePanel defaultSize={70}>
                 <ResizablePanelGroup orientation="horizontal">
@@ -73,6 +99,7 @@ export function IDELayout({ workspace }: IDELayoutProps) {
                     />
                   </ResizablePanel>
 
+                  {/* Resizable Handle - Vertical divider */}
                   <ResizableHandle className="w-1" />
 
                   {/* Preview Pane */}
@@ -82,12 +109,16 @@ export function IDELayout({ workspace }: IDELayoutProps) {
                 </ResizablePanelGroup>
               </ResizablePanel>
 
+
+              {/* Resizable Handle - Horizontal divider */}
               <ResizableHandle className="h-1" />
 
               {/* Terminal Panel */}
               <ResizablePanel defaultSize={30}>
                 <Terminal workspaceId={workspace.id} />
               </ResizablePanel>
+
+
             </ResizablePanelGroup>
           </ResizablePanel>
         </ResizablePanelGroup>

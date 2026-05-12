@@ -57,18 +57,22 @@ func NewTerminalHandler(workspaceRepo postgres.WorkspaceRepository, k8s *kuberne
 
 // HandleTerminal handles a terminal WebSocket connection
 func (h *TerminalHandler) HandleTerminal(c *websocket.Conn) {
+
+	// Get workspace ID from locals set by the middleware
 	workspaceID, ok := c.Locals("workspaceID").(uuid.UUID)
 	if !ok {
 		h.sendError(c, "INVALID_WORKSPACE", "Invalid workspace ID")
 		return
 	}
 
+	// Get user ID from locals set by the middleware
 	userID, ok := c.Locals("userID").(uuid.UUID)
 	if !ok {
 		h.sendError(c, "UNAUTHORIZED", "User not authenticated")
 		return
 	}
 
+	// Find workspace by ID and user ID
 	ctx := context.Background()
 	workspace, err := h.workspaceRepo.FindByIDAndUserID(ctx, workspaceID, userID)
 	if err != nil {
@@ -76,21 +80,25 @@ func (h *TerminalHandler) HandleTerminal(c *websocket.Conn) {
 		return
 	}
 
+	// Check if workspace is running
 	if workspace.Status != models.WorkspaceStatusRunning {
 		h.sendError(c, "NOT_RUNNING", "Workspace is not running")
 		return
 	}
 
+	// Check if workspace has a pod
 	if workspace.PodName == "" {
 		h.sendError(c, "NO_POD", "Workspace has no associated pod")
 		return
 	}
 
+	// Check if Kubernetes is configured
 	if h.k8sClient == nil || h.k8sClient.IsMock() {
 		h.sendError(c, "TERMINAL_ERROR", "Kubernetes is not configured (terminal unavailable)")
 		return
 	}
 
+	// Create a new connection
 	connID := uuid.New().String()
 	conn := &Connection{
 		ID:          connID,
@@ -100,12 +108,15 @@ func (h *TerminalHandler) HandleTerminal(c *websocket.Conn) {
 		Done:        make(chan struct{}),
 	}
 
+	// Register connection with the hub
 	h.hub.Register(conn)
 	defer h.hub.Unregister(conn)
 
+	// Run terminal session
 	h.runTerminalSession(conn, workspace)
 }
 
+// runTerminalSession runs the terminal session
 func (h *TerminalHandler) runTerminalSession(conn *Connection, workspace *models.Workspace) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

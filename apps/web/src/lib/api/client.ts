@@ -2,6 +2,16 @@
 // API Client - Axios instance with interceptors
 // =============================================================================
 
+// =============================================================================
+// This file defines a pre-configured Axios instance (`apiClient`) for making HTTP requests to the API.
+// It automatically attaches the access token (if present) to outgoing requests via an interceptor,
+// and sets up a response interceptor to handle token refresh scenarios. These patterns help centralize
+// authentication logic, simplify API calls, and improve maintainability. Utility functions for managing
+// auth tokens (e.g., set, clear, get) are also provided for use in auth flows or other places in the app.
+// =============================================================================
+
+
+
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081/api/v1";
@@ -85,6 +95,7 @@ apiClient.interceptors.response.use(
 
 // Helper to clear tokens
 export function clearAuthTokens() {
+  // Clear the access and refresh tokens from the local storage
   if (typeof window !== "undefined") {
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
@@ -93,6 +104,7 @@ export function clearAuthTokens() {
 
 // Helper to set tokens
 export function setAuthTokens(accessToken: string, refreshToken: string) {
+  // Set the access and refresh tokens in the local storage
   if (typeof window !== "undefined") {
     localStorage.setItem("access_token", accessToken);
     localStorage.setItem("refresh_token", refreshToken);
@@ -101,6 +113,7 @@ export function setAuthTokens(accessToken: string, refreshToken: string) {
 
 // Helper to get access token
 export function getAccessToken(): string | null {
+  // Get the access token from the local storage
   if (typeof window !== "undefined") {
     return localStorage.getItem("access_token");
   }

@@ -2,6 +2,25 @@
 // Workspace Hooks - React Query hooks for workspaces
 // =============================================================================
 
+/**
+ * This file defines hooks for workspaces.
+ * 
+ * The purpose of the workspace hooks is to interact with the workspaces API.
+ * 
+ * - It imports `useMutation`, `useQuery`, `useQueryClient` from `@tanstack/react-query` to use the query client.
+ * - It imports `listWorkspaces`, `getWorkspace`, `createWorkspace`, `updateWorkspace`, `deleteWorkspace`, `startWorkspace`, `stopWorkspace` from `@/lib/api/workspaces` to use the workspaces API.
+ * - It imports `CreateWorkspaceRequest`, `UpdateWorkspaceRequest` from `@/types` to use the types of the request.
+ * - It imports `toast` from `sonner` to use the toast notification.
+ * - It exports a constant `workspaceKeys` to define the query keys for the workspaces.
+ * - It exports a function `useWorkspaces` to list the workspaces.
+ * - It exports a function `useWorkspace` to get a single workspace.
+ * - It exports a function `useCreateWorkspace` to create a workspace.
+ * - It exports a function `useUpdateWorkspace` to update a workspace.
+ * - It exports a function `useDeleteWorkspace` to delete a workspace.
+ * - It exports a function `useStartWorkspace` to start a workspace.
+ * - It exports a function `useStopWorkspace` to stop a workspace.
+ */
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   listWorkspaces,

@@ -17,15 +17,20 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+
+  // Use the useAuthStore hook to get the authentication state.
   const { isAuthenticated, isLoading, isInitialized } = useAuthStore();
 
+
+
+  // Use the useEffect hook to redirect the user to the login page if they are not authenticated.
   useEffect(() => {
     if (isInitialized && !isAuthenticated) {
       router.push("/login");
     }
   }, [isAuthenticated, isInitialized, router]);
 
-  // Show loading while initializing
+  // Show loading while initializing the auth store.
   if (!isInitialized || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">

@@ -97,6 +97,8 @@ export function WorkspaceCard({ workspace }: WorkspaceCardProps) {
 
   return (
     <Card className="group hover:shadow-md transition-shadow">
+
+      {/* Card Header - Template icon, Workspace name, Template, Dropdown menu */}
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2">
@@ -176,6 +178,10 @@ export function WorkspaceCard({ workspace }: WorkspaceCardProps) {
           </DropdownMenu>
         </div>
       </CardHeader>
+
+
+
+      {/* Card Content - Status badge, Updated at, Description, Open IDE button, Start button, Stop button */}
       <CardContent className="space-y-3">
         <div className="flex items-center justify-between">
           <Badge
@@ -188,6 +194,7 @@ export function WorkspaceCard({ workspace }: WorkspaceCardProps) {
             {formatDate(workspace.updated_at)}
           </span>
         </div>
+
 
         {workspace.description && (
           <p className="text-sm text-muted-foreground line-clamp-2">
