@@ -67,6 +67,7 @@ type Router struct {
 	authHandler      *handlers.AuthHandler
 	workspaceHandler *handlers.WorkspaceHandler
 	fileHandler      *handlers.FileHandler
+	portHandler      *handlers.PortHandler
 	terminalHandler  *ws.TerminalHandler
 }
 
@@ -92,6 +93,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client,
 	authService := services.NewAuthService(cfg, userRepo, rdb)
 	workspaceService := services.NewWorkspaceService(cfg, workspaceRepo, userRepo, k8sManager)
 	fileService := services.NewFileService(workspaceRepo)
+	portService := services.NewPortService(workspaceRepo)
 
 	// -------------------------------------------------------------------------
 	// Initialize Handlers
@@ -107,6 +109,7 @@ func New(app *fiber.App, cfg *config.Config, db *postgres.DB, rdb *redis.Client,
 		authHandler:      handlers.NewAuthHandler(authService, cfg),
 		workspaceHandler: handlers.NewWorkspaceHandler(workspaceService, cfg),
 		fileHandler:      handlers.NewFileHandler(fileService, cfg),
+		portHandler:      handlers.NewPortHandler(portService, cfg),
 		terminalHandler:  ws.NewTerminalHandler(workspaceRepo, k8sManager.Client()),
 	}
 }
@@ -150,6 +153,9 @@ func (r *Router) RegisterRoutes() {
 
 	// FILE ROUTES: /api/v1/workspaces/:id/files/*
 	r.fileHandler.RegisterRoutes(v1)
+
+	// PORT ROUTES: /api/v1/workspaces/:id/ports
+	r.portHandler.RegisterRoutes(v1)
 
 	// -------------------------------------------------------------------------
 	// WEBSOCKET ROUTES

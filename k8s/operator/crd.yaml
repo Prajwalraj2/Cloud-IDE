@@ -184,10 +184,24 @@ spec:
                     - Failed       # Something went wrong
                     - Terminating  # Workspace is being deleted
                 
-                # Access URL
+                # Access URL (default port 3000)
                 url:
                   type: string
-                  description: URL to access the workspace
+                  description: URL to access the workspace (default port)
+                
+                # Preview URLs for all exposed ports
+                previewURLs:
+                  type: array
+                  description: URLs for each exposed port
+                  items:
+                    type: object
+                    properties:
+                      port:
+                        type: integer
+                        description: Port number
+                      url:
+                        type: string
+                        description: URL to access this port
                 
                 # Pod IP address
                 podIP:

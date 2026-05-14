@@ -116,6 +116,11 @@ func (in *WorkspaceSpec) DeepCopy() *WorkspaceSpec {
 // DeepCopyInto copies the receiver into out
 func (in *WorkspaceStatus) DeepCopyInto(out *WorkspaceStatus) {
 	*out = *in
+	if in.PreviewURLs != nil {
+		in, out := &in.PreviewURLs, &out.PreviewURLs
+		*out = make([]PreviewURL, len(*in))
+		copy(*out, *in)
+	}
 	if in.StartedAt != nil {
 		in, out := &in.StartedAt, &out.StartedAt
 		*out = (*in).DeepCopy()
@@ -197,6 +202,25 @@ func (in *EnvVar) DeepCopy() *EnvVar {
 		return nil
 	}
 	out := new(EnvVar)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// =============================================================================
+// PREVIEW URL - DeepCopy methods
+// =============================================================================
+
+// DeepCopyInto copies the receiver into out
+func (in *PreviewURL) DeepCopyInto(out *PreviewURL) {
+	*out = *in
+}
+
+// DeepCopy creates a deep copy of PreviewURL
+func (in *PreviewURL) DeepCopy() *PreviewURL {
+	if in == nil {
+		return nil
+	}
+	out := new(PreviewURL)
 	in.DeepCopyInto(out)
 	return out
 }

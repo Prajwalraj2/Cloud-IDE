@@ -21,7 +21,7 @@ import { StatusBar } from "./statusbar/status-bar";
 import { FileExplorer } from "./sidebar/file-explorer";
 import { CodeEditor } from "./editor/code-editor";
 import { Terminal } from "./terminal/terminal";
-import { PreviewPlaceholder } from "./preview/preview-placeholder";
+import { PreviewPane } from "./preview/preview-pane";
 import type { Workspace } from "@/types";
 
 interface IDELayoutProps {
@@ -104,7 +104,10 @@ export function IDELayout({ workspace }: IDELayoutProps) {
 
                   {/* Preview Pane */}
                   <ResizablePanel defaultSize={40}>
-                    <PreviewPlaceholder url={workspace.ingress_url} />
+                    <PreviewPane
+                      workspaceId={workspace.id}
+                      defaultUrl={workspace.ingress_url}
+                    />
                   </ResizablePanel>
                 </ResizablePanelGroup>
               </ResizablePanel>

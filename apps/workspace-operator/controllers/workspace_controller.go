@@ -244,6 +244,7 @@ func (r *WorkspaceReconciler) ensurePod(ctx context.Context, workspace *devopsee
 }
 
 // buildPod constructs the Pod spec for a workspace
+// Uses lightweight images without code-server (pulls from Docker Hub)
 func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *corev1.Pod {
 	labels := r.getLabels(workspace)
 
@@ -251,6 +252,7 @@ func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *c
 	env := []corev1.EnvVar{
 		{Name: "WORKSPACE_ID", Value: workspace.Name},
 		{Name: "USER_ID", Value: workspace.Spec.UserID},
+		{Name: "TERM", Value: "xterm-256color"},
 	}
 
 	// Add custom env vars from spec
@@ -273,12 +275,16 @@ func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *c
 		Spec: corev1.PodSpec{
 			Containers: []corev1.Container{
 				{
-					Name:            "code-server",
+					Name:            "workspace",
 					Image:           workspace.GetImage(),
-					ImagePullPolicy: corev1.PullNever, // Use local images
+					ImagePullPolicy: corev1.PullIfNotPresent, // Pull from Docker Hub
 					Ports: []corev1.ContainerPort{
-						{Name: "http", ContainerPort: 8080, Protocol: corev1.ProtocolTCP},
-						{Name: "app", ContainerPort: 3000, Protocol: corev1.ProtocolTCP},
+						{Name: "app-3000", ContainerPort: 3000, Protocol: corev1.ProtocolTCP},
+						{Name: "app-4000", ContainerPort: 4000, Protocol: corev1.ProtocolTCP},
+						{Name: "app-5000", ContainerPort: 5000, Protocol: corev1.ProtocolTCP},
+						{Name: "app-5173", ContainerPort: 5173, Protocol: corev1.ProtocolTCP},
+						{Name: "app-8000", ContainerPort: 8000, Protocol: corev1.ProtocolTCP},
+						{Name: "app-8080", ContainerPort: 8080, Protocol: corev1.ProtocolTCP},
 					},
 					Env: env,
 					Resources: corev1.ResourceRequirements{
@@ -291,25 +297,24 @@ func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *c
 							corev1.ResourceMemory: resource.MustParse("4Gi"),
 						},
 					},
+					// Exec-based probe: check if main process is running
 					ReadinessProbe: &corev1.Probe{
 						ProbeHandler: corev1.ProbeHandler{
-							HTTPGet: &corev1.HTTPGetAction{
-								Path: "/healthz",
-								Port: intstr.FromInt(8080),
+							Exec: &corev1.ExecAction{
+								Command: []string{"pgrep", "-x", "sleep"},
 							},
 						},
-						InitialDelaySeconds: 10,
-						PeriodSeconds:       5,
+						InitialDelaySeconds: 5,
+						PeriodSeconds:       10,
 					},
 					LivenessProbe: &corev1.Probe{
 						ProbeHandler: corev1.ProbeHandler{
-							HTTPGet: &corev1.HTTPGetAction{
-								Path: "/healthz",
-								Port: intstr.FromInt(8080),
+							Exec: &corev1.ExecAction{
+								Command: []string{"pgrep", "-x", "sleep"},
 							},
 						},
-						InitialDelaySeconds: 30,
-						PeriodSeconds:       10,
+						InitialDelaySeconds: 10,
+						PeriodSeconds:       30,
 					},
 				},
 			},
@@ -364,15 +369,39 @@ func (r *WorkspaceReconciler) buildService(workspace *devopseev1alpha1.Workspace
 			Selector: labels,
 			Ports: []corev1.ServicePort{
 				{
-					Name:       "http",
-					Port:       80,
-					TargetPort: intstr.FromInt(8080),
+					Name:       "app-3000",
+					Port:       3000,
+					TargetPort: intstr.FromInt(3000),
 					Protocol:   corev1.ProtocolTCP,
 				},
 				{
-					Name:       "app",
-					Port:       3000,
-					TargetPort: intstr.FromInt(3000),
+					Name:       "app-4000",
+					Port:       4000,
+					TargetPort: intstr.FromInt(4000),
+					Protocol:   corev1.ProtocolTCP,
+				},
+				{
+					Name:       "app-5000",
+					Port:       5000,
+					TargetPort: intstr.FromInt(5000),
+					Protocol:   corev1.ProtocolTCP,
+				},
+				{
+					Name:       "app-5173",
+					Port:       5173,
+					TargetPort: intstr.FromInt(5173),
+					Protocol:   corev1.ProtocolTCP,
+				},
+				{
+					Name:       "app-8000",
+					Port:       8000,
+					TargetPort: intstr.FromInt(8000),
+					Protocol:   corev1.ProtocolTCP,
+				},
+				{
+					Name:       "app-8080",
+					Port:       8080,
+					TargetPort: intstr.FromInt(8080),
 					Protocol:   corev1.ProtocolTCP,
 				},
 			},
@@ -412,11 +441,67 @@ func (r *WorkspaceReconciler) ensureIngress(ctx context.Context, workspace *devo
 	return r.Create(ctx, ingress)
 }
 
+// ExposedPorts defines the ports we expose via Ingress
+var ExposedPorts = []int32{3000, 4000, 5000, 5173, 8000, 8080}
+
 func (r *WorkspaceReconciler) buildIngress(workspace *devopseev1alpha1.Workspace) *networkingv1.Ingress {
 	labels := r.getLabels(workspace)
-	host := fmt.Sprintf("ws-%s.%s", workspace.Name, IngressDomain)
 	pathType := networkingv1.PathTypePrefix
 	ingressClassName := "nginx"
+	serviceName := workspace.Name + "-svc"
+
+	// Build Ingress rules for each port
+	rules := make([]networkingv1.IngressRule, 0, len(ExposedPorts)+1)
+
+	// Main workspace URL (defaults to port 3000)
+	mainHost := fmt.Sprintf("ws-%s.%s", workspace.Name, IngressDomain)
+	rules = append(rules, networkingv1.IngressRule{
+		Host: mainHost,
+		IngressRuleValue: networkingv1.IngressRuleValue{
+			HTTP: &networkingv1.HTTPIngressRuleValue{
+				Paths: []networkingv1.HTTPIngressPath{
+					{
+						Path:     "/",
+						PathType: &pathType,
+						Backend: networkingv1.IngressBackend{
+							Service: &networkingv1.IngressServiceBackend{
+								Name: serviceName,
+								Port: networkingv1.ServiceBackendPort{
+									Number: 3000, // Default to port 3000
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	})
+
+	// Port-specific URLs (e.g., 3000-ws-xxx.127.0.0.1.nip.io)
+	for _, port := range ExposedPorts {
+		portHost := fmt.Sprintf("%d-ws-%s.%s", port, workspace.Name, IngressDomain)
+		rules = append(rules, networkingv1.IngressRule{
+			Host: portHost,
+			IngressRuleValue: networkingv1.IngressRuleValue{
+				HTTP: &networkingv1.HTTPIngressRuleValue{
+					Paths: []networkingv1.HTTPIngressPath{
+						{
+							Path:     "/",
+							PathType: &pathType,
+							Backend: networkingv1.IngressBackend{
+								Service: &networkingv1.IngressServiceBackend{
+									Name: serviceName,
+									Port: networkingv1.ServiceBackendPort{
+										Number: port,
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		})
+	}
 
 	return &networkingv1.Ingress{
 		ObjectMeta: metav1.ObjectMeta{
@@ -431,29 +516,7 @@ func (r *WorkspaceReconciler) buildIngress(workspace *devopseev1alpha1.Workspace
 		},
 		Spec: networkingv1.IngressSpec{
 			IngressClassName: &ingressClassName,
-			Rules: []networkingv1.IngressRule{
-				{
-					Host: host,
-					IngressRuleValue: networkingv1.IngressRuleValue{
-						HTTP: &networkingv1.HTTPIngressRuleValue{
-							Paths: []networkingv1.HTTPIngressPath{
-								{
-									Path:     "/",
-									PathType: &pathType,
-									Backend: networkingv1.IngressBackend{
-										Service: &networkingv1.IngressServiceBackend{
-											Name: workspace.Name + "-svc",
-											Port: networkingv1.ServiceBackendPort{
-												Number: 80,
-											},
-										},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
+			Rules:            rules,
 		},
 	}
 }
@@ -511,7 +574,19 @@ func (r *WorkspaceReconciler) updateStatusFromPod(ctx context.Context, workspace
 	case corev1.PodRunning:
 		workspace.Status.Phase = devopseev1alpha1.WorkspacePhaseRunning
 		workspace.Status.Message = "Workspace is ready"
+		
+		// Set main URL (defaults to port 3000)
 		workspace.Status.URL = fmt.Sprintf("http://ws-%s.%s", workspace.Name, IngressDomain)
+		
+		// Set preview URLs for all exposed ports
+		workspace.Status.PreviewURLs = make([]devopseev1alpha1.PreviewURL, 0, len(ExposedPorts))
+		for _, port := range ExposedPorts {
+			workspace.Status.PreviewURLs = append(workspace.Status.PreviewURLs, devopseev1alpha1.PreviewURL{
+				Port: port,
+				URL:  fmt.Sprintf("http://%d-ws-%s.%s", port, workspace.Name, IngressDomain),
+			})
+		}
+		
 		if workspace.Status.StartedAt == nil {
 			workspace.Status.StartedAt = &now
 		}

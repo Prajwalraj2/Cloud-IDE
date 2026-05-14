@@ -32,9 +32,9 @@ spec:
   containers:
     - name: code-server
       # Our custom workspace image
-      image: docker.io/devopsee/workspace-node:latest
+      image: prajwal270/workspace-node:latest
       # Never pull from registry - use local image (already loaded via minikube image load)
-      imagePullPolicy: Never
+      # imagePullPolicy: Never
       
       # -----------------------------------------------------------------------
       # PORTS - Which ports the container listens on

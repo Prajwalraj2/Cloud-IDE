@@ -1,21 +1,57 @@
-# DevOpsee Workspace Container Images
+# DevOpsee Workspace Images (Lightweight)
 
-This directory contains the Docker images that power DevOpsee workspaces.
+Lightweight container images for DevOpsee Cloud IDE workspaces.
 
-## 📦 Images
+## Architecture
 
-| Image | Description | Size (approx) |
-|-------|-------------|---------------|
-| `workspace-base` | Base image with code-server, git, common tools | ~600MB |
-| `workspace-node` | Node.js 20 LTS development environment | ~800MB |
-| `workspace-python` | Python 3.12 development environment | ~900MB |
-| `workspace-go` | Go 1.22 development environment | ~850MB |
+These images are designed to work with the **DevOpsee Custom IDE** (Monaco Editor + Terminal + File Explorer). They do NOT include code-server.
 
-## 🚀 Quick Start
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  DEVOPSEE CUSTOM IDE (Browser)                                  │
+│  ┌─────────────┬─────────────────────┬───────────────────────┐  │
+│  │ File        │     Monaco          │    Preview            │  │
+│  │ Explorer    │     Editor          │    Pane               │  │
+│  ├─────────────┴─────────────────────┴───────────────────────┤  │
+│  │                    Terminal (xterm.js)                    │  │
+│  └───────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
+        │                       │                       │
+        │ File API              │ Terminal WebSocket    │ Port Forward
+        ▼                       ▼                       ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  API GATEWAY (Go)                                               │
+│  - kubectl exec for file operations                             │
+│  - SPDY remotecommand for terminal                              │
+│  - Port forwarding via Ingress                                  │
+└─────────────────────────────────────────────────────────────────┘
+        │
+        ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  LIGHTWEIGHT CONTAINER (No code-server!)                        │
+│  - Just the language runtime (Node.js, Python, etc.)            │
+│  - Development tools (git, npm, pip, etc.)                      │
+│  - Runs: sleep infinity (stays alive for kubectl exec)          │
+│  - Size: 200-400MB (vs 800MB+ with code-server)                 │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-### Build All Images
+## Images
+
+| Image | Size | Description |
+|-------|------|-------------|
+| `prajwal270/workspace-base` | ~200MB | Base image with common tools |
+| `prajwal270/workspace-node` | ~350MB | Node.js 20 + npm, yarn, TypeScript |
+| `prajwal270/workspace-python` | ~400MB | Python 3.12 + pip, FastAPI, Flask |
+| `prajwal270/workspace-go` | ~350MB | Go 1.22 + common tools |
+
+## Quick Start
+
+### Build Images
 
 ```bash
+cd containers
+
 # Build all images
 make build-all
 
@@ -23,153 +59,109 @@ make build-all
 make build-base
 make build-node
 make build-python
-make build-go
 ```
 
 ### Test Locally
 
 ```bash
-# Run Node.js workspace locally
+# Start a Node.js container
 make test-node
 
-# Then open http://localhost:8080 in your browser
-# You'll see VS Code in the browser!
+# Shell into it
+make shell-node
+
+# Inside container:
+node --version
+npm --version
+npm run dev  # If you have a project
 ```
 
-### Stop Test Container
+### Push to Docker Hub
 
 ```bash
-# Press Ctrl+C in the terminal, or
-make stop-all
+# Login to Docker Hub
+make login
+
+# Push all images
+make push-all
+
+# Or push individually
+make push-node
 ```
 
-## 🏗️ Image Hierarchy
+## Image Details
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         ubuntu:22.04                            │
-└─────────────────────────────┬───────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      workspace-base                             │
-│  • code-server (VS Code in browser)                             │
-│  • git, curl, wget                                              │
-│  • zsh, vim, nano                                               │
-│  • User: coder (non-root)                                       │
-└─────────────────────────────┬───────────────────────────────────┘
-                              │
-        ┌─────────────────────┼─────────────────────┐
-        │                     │                     │
-        ▼                     ▼                     ▼
-┌───────────────┐   ┌───────────────┐   ┌───────────────┐
-│ workspace-    │   │ workspace-    │   │ workspace-    │
-│ node          │   │ python        │   │ go            │
-│               │   │               │   │               │
-│ • Node.js 20  │   │ • Python 3.12 │   │ • Go 1.22     │
-│ • npm, yarn   │   │ • pip, poetry │   │ • gopls       │
-│ • TypeScript  │   │ • pytest      │   │ • delve       │
-│ • nodemon     │   │ • FastAPI     │   │ • golangci    │
-└───────────────┘   └───────────────┘   └───────────────┘
-```
+### workspace-base
 
-## 📁 Directory Structure
+Base image with common development tools:
+- Ubuntu 22.04 LTS
+- git, curl, wget
+- vim, nano
+- build-essential
+- jq, htop
+- Non-root user (`coder`)
 
-```
-containers/
-├── workspace-base/
-│   ├── Dockerfile          # Base image definition
-│   └── scripts/
-│       └── entrypoint.sh   # Container startup script
-│
-├── workspace-node/
-│   ├── Dockerfile          # Node.js image (extends base)
-│   └── scripts/
-│
-├── workspace-python/
-│   ├── Dockerfile          # Python image (extends base)
-│   └── scripts/
-│
-├── workspace-go/
-│   ├── Dockerfile          # Go image (extends base)
-│   └── scripts/
-│
-├── Makefile                # Build automation
-└── README.md               # This file
+### workspace-node
+
+Node.js development environment:
+- Node.js 20 LTS (via nvm)
+- npm, yarn, pnpm
+- TypeScript, ts-node
+- nodemon, eslint, prettier
+- Sample project structure
+
+### workspace-python
+
+Python development environment:
+- Python 3.12
+- pip, poetry, pipenv
+- black, flake8, pylint, mypy
+- pytest
+- FastAPI, Flask pre-installed
+- Sample project structure
+
+## Kubernetes Usage
+
+In your Workspace CRD, use:
+
+```yaml
+apiVersion: devopsee.io/v1alpha1
+kind: Workspace
+metadata:
+  name: my-workspace
+spec:
+  template: nodejs
+  image: prajwal270/workspace-node:latest
 ```
 
-## 🔧 Customization
+The Workspace Operator will:
+1. Create a Pod using this image
+2. Create a Service exposing ports 3000, 5173, 8000, etc.
+3. Create Ingress rules for preview URLs
 
-### Change Versions
+## Why No code-server?
+
+1. **Smaller images** - 200-400MB vs 800MB+
+2. **Faster startup** - 3-5 seconds vs 10-15 seconds
+3. **Less memory** - More workspaces per node
+4. **Full UI control** - Custom IDE with your branding
+5. **Production pattern** - Like Replit, CodeSandbox
+
+## Customization
+
+### Add a new template
+
+1. Create `workspace-<name>/Dockerfile`
+2. Extend `workspace-base`
+3. Add language/framework tools
+4. Update Makefile with new target
+
+### Custom startup script
+
+Create `.devopsee/init.sh` in your workspace:
 
 ```bash
-# Build with different Node.js version
-make build-node NODE_VERSION=18
-
-# Build with different Python version
-make build-python PYTHON_VERSION=3.11.9
-
-# Build with different Go version
-make build-go GO_VERSION=1.21.10
+#!/bin/bash
+# This runs when workspace starts
+npm install
 ```
-
-### Change Registry
-
-```bash
-# Build for a different registry
-make build-all REGISTRY=myregistry.io/devopsee
-
-# Build with specific tag
-make build-all TAG=v1.0.0
-```
-
-## 🐳 Docker Commands Reference
-
-```bash
-# Build an image
-docker build -t devopsee/workspace-node:latest -f workspace-node/Dockerfile workspace-node/
-
-# Run a container
-docker run -it --rm -p 8080:8080 devopsee/workspace-node:latest
-
-# Run with persistent storage
-docker run -it --rm -p 8080:8080 -v myworkspace:/home/coder/workspace devopsee/workspace-node:latest
-
-# Shell into running container
-docker exec -it container_name /bin/bash
-
-# View logs
-docker logs -f container_name
-
-# List images
-docker images | grep devopsee
-
-# Remove an image
-docker rmi devopsee/workspace-node:latest
-```
-
-## 🔐 Security Features
-
-- **Non-root user**: Containers run as `coder` user (UID 1000)
-- **Minimal packages**: Only essential tools installed
-- **No secrets in images**: Secrets injected at runtime via environment variables
-- **Health checks**: Built-in HEALTHCHECK for container orchestration
-
-## 📊 DevOps Concepts Covered
-
-| Concept | Implementation |
-|---------|----------------|
-| Multi-stage builds | Base → Language-specific images |
-| Layer optimization | Combined RUN commands, ordered for cache |
-| Non-root containers | User `coder` with UID 1000 |
-| Health checks | HTTP check on port 8080 |
-| Labels | OCI-compliant image metadata |
-| Build arguments | Flexible versioning |
-| Environment variables | Runtime configuration |
-
-## 🔗 Links
-
-- [code-server Documentation](https://coder.com/docs/code-server)
-- [Docker Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
-- [OCI Image Spec](https://github.com/opencontainers/image-spec)
-

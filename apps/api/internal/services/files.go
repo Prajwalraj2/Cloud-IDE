@@ -484,6 +484,7 @@ func (s *fileService) execInPod(ctx context.Context, podName string, command []s
 		"exec",
 		podName,
 		"-n", s.namespace,
+		"-c", "workspace", // Explicitly specify container name
 		"--",
 	}
 	args = append(args, command...)
@@ -512,6 +513,7 @@ func (s *fileService) execInPodWithStdin(ctx context.Context, podName string, co
 		"-i",
 		podName,
 		"-n", s.namespace,
+		"-c", "workspace", // Explicitly specify container name
 		"--",
 	}
 	args = append(args, command...)

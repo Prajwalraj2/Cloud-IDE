@@ -153,14 +153,27 @@ type WorkspaceCondition struct {
 	Message string `json:"message,omitempty"`
 }
 
+// PreviewURL represents a preview URL for a specific port
+type PreviewURL struct {
+	// Port number
+	Port int32 `json:"port"`
+
+	// URL to access this port
+	URL string `json:"url"`
+}
+
 // WorkspaceStatus defines the observed state of Workspace
 // This is managed by the operator, not the user
 type WorkspaceStatus struct {
 	// Phase is the current phase of the workspace
 	Phase WorkspacePhase `json:"phase,omitempty"`
 
-	// URL is the access URL for the workspace
+	// URL is the access URL for the workspace (default port 3000)
 	URL string `json:"url,omitempty"`
+
+	// PreviewURLs contains URLs for each exposed port
+	// +optional
+	PreviewURLs []PreviewURL `json:"previewURLs,omitempty"`
 
 	// PodIP is the internal IP of the workspace pod
 	PodIP string `json:"podIP,omitempty"`
@@ -219,20 +232,21 @@ type WorkspaceList struct {
 // =============================================================================
 
 // GetImage returns the Docker image for the workspace template
+// Images are pulled from Docker Hub: prajwal270/workspace-*
 func (w *Workspace) GetImage() string {
 	switch w.Spec.Template {
 	case "nodejs":
-		return "devopsee/workspace-node:latest"
+		return "prajwal270/workspace-node:latest"
 	case "python":
-		return "devopsee/workspace-python:latest"
+		return "prajwal270/workspace-python:latest"
 	case "go":
-		return "devopsee/workspace-go:latest"
+		return "prajwal270/workspace-go:latest"
 	case "rust":
-		return "devopsee/workspace-rust:latest"
+		return "prajwal270/workspace-rust:latest"
 	case "react":
-		return "devopsee/workspace-react:latest"
+		return "prajwal270/workspace-react:latest"
 	default:
-		return "devopsee/workspace-node:latest"
+		return "prajwal270/workspace-node:latest"
 	}
 }
 

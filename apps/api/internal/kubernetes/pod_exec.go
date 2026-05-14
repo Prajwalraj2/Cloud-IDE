@@ -20,7 +20,8 @@ import (
 )
 
 // WorkspaceMainContainer is the workload container created by workspace-operator.
-const WorkspaceMainContainer = "code-server"
+// Updated to "workspace" for lightweight images (no code-server).
+const WorkspaceMainContainer = "workspace"
 
 // StreamPodShell runs /bin/bash in the workspace pod with a remote TTY and
 // bidirectional stdin/stdout. stderr is multiplexed onto stdout when TTY is true.
