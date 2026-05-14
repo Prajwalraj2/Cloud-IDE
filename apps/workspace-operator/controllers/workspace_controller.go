@@ -266,6 +266,9 @@ func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *c
 		env = append(env, corev1.EnvVar{Name: "GIT_BRANCH", Value: workspace.Spec.GitBranch})
 	}
 
+	// Get template-specific probes
+	readinessProbe, livenessProbe := r.getProbesForTemplate(workspace.Spec.Template)
+
 	return &corev1.Pod{
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      workspace.Name,
@@ -297,29 +300,75 @@ func (r *WorkspaceReconciler) buildPod(workspace *devopseev1alpha1.Workspace) *c
 							corev1.ResourceMemory: resource.MustParse("4Gi"),
 						},
 					},
-					// Exec-based probe: check if main process is running
-					ReadinessProbe: &corev1.Probe{
-						ProbeHandler: corev1.ProbeHandler{
-							Exec: &corev1.ExecAction{
-								Command: []string{"pgrep", "-x", "sleep"},
-							},
-						},
-						InitialDelaySeconds: 5,
-						PeriodSeconds:       10,
-					},
-					LivenessProbe: &corev1.Probe{
-						ProbeHandler: corev1.ProbeHandler{
-							Exec: &corev1.ExecAction{
-								Command: []string{"pgrep", "-x", "sleep"},
-							},
-						},
-						InitialDelaySeconds: 10,
-						PeriodSeconds:       30,
-					},
+					ReadinessProbe: readinessProbe,
+					LivenessProbe:  livenessProbe,
 				},
 			},
 			RestartPolicy: corev1.RestartPolicyAlways,
 		},
+	}
+}
+
+// getProbesForTemplate returns appropriate probes based on the workspace template.
+// Template containers (react, express, etc.) run their own servers and need TCP probes.
+// Base containers (nodejs, python, etc.) run sleep infinity and need exec probes.
+func (r *WorkspaceReconciler) getProbesForTemplate(template string) (*corev1.Probe, *corev1.Probe) {
+	switch template {
+	case "react":
+		// React (Vite) runs on port 5173
+		return r.tcpProbe(5173, 15, 15), r.tcpProbe(5173, 30, 30)
+
+	case "express", "node-express":
+		// Express runs on port 3000
+		return r.tcpProbe(3000, 10, 10), r.tcpProbe(3000, 20, 30)
+
+	case "flask", "python-flask":
+		// Flask runs on port 5000
+		return r.tcpProbe(5000, 10, 10), r.tcpProbe(5000, 20, 30)
+
+	case "fastapi", "python-fastapi":
+		// FastAPI runs on port 8000
+		return r.tcpProbe(8000, 10, 10), r.tcpProbe(8000, 20, 30)
+
+	case "nextjs":
+		// Next.js runs on port 3000
+		return r.tcpProbe(3000, 20, 15), r.tcpProbe(3000, 30, 30)
+
+	default:
+		// Base images (nodejs, python, go, rust) run sleep infinity
+		// Use exec probe to check if sleep process is running
+		return &corev1.Probe{
+				ProbeHandler: corev1.ProbeHandler{
+					Exec: &corev1.ExecAction{
+						Command: []string{"pgrep", "-x", "sleep"},
+					},
+				},
+				InitialDelaySeconds: 5,
+				PeriodSeconds:       10,
+			}, &corev1.Probe{
+				ProbeHandler: corev1.ProbeHandler{
+					Exec: &corev1.ExecAction{
+						Command: []string{"pgrep", "-x", "sleep"},
+					},
+				},
+				InitialDelaySeconds: 10,
+				PeriodSeconds:       30,
+			}
+	}
+}
+
+// tcpProbe creates a TCP socket probe for the given port
+func (r *WorkspaceReconciler) tcpProbe(port int32, initialDelay int32, period int32) *corev1.Probe {
+	return &corev1.Probe{
+		ProbeHandler: corev1.ProbeHandler{
+			TCPSocket: &corev1.TCPSocketAction{
+				Port: intstr.FromInt32(port),
+			},
+		},
+		InitialDelaySeconds: initialDelay,
+		PeriodSeconds:       period,
+		TimeoutSeconds:      5,
+		FailureThreshold:    6, // Allow some failures during startup
 	}
 }
 
